@@ -32370,3 +32370,626 @@
 22:59:40  [22:59:40] DMSYNC t=161s due=591 marked=669 items=2406 stall=0
 22:59:44  [22:59:44] DMSYNC t=165s due=560 marked=683 items=2406 stall=1
 22:59:48  [22:59:48] DMSYNC t=169s due=564 marked=697 items=2406 stall=0
+23:03:36  [23:03:36] ENGINE next -> index=44
+23:03:36  [23:03:36] MGR evict idx=41
+23:03:36  [23:03:36] MGR url idx=46 src=static-stale-no-redirect age=539s
+23:03:36  [23:03:36] MGR acquire idx=46 total=5
+23:03:36  [23:03:36] FEEDCOLL scrollTo idx=44 y=47520.0 items=58
+23:03:36  [23:03:36] FEEDCOLL swipe up -> switch
+23:03:36  [23:03:36] FEEDCOLL scrollTo idx=44 y=47520.0 items=58
+23:03:36  [23:03:36] FEEDCOLL swipe up -> switch
+23:03:36  [23:03:36] FEEDCOLL scrollTo idx=44 y=47520.0 items=58
+23:03:36  [23:03:36] FEEDCOLL swipe up -> switch
+23:03:36  [23:03:36] ENGINE prev -> index=43
+23:03:36  [23:03:36] ENGINE prev -> index=42
+23:03:36  [23:03:36] MGR evict idx=45
+23:03:36  [23:03:36] MGR evict idx=46
+23:03:36  [23:03:36] MGR url idx=40 src=static-stale-no-redirect age=539s
+23:03:36  [23:03:36] MGR acquire idx=40 total=4
+23:03:36  [23:03:36] MGR url idx=41 src=static-stale-no-redirect age=408s
+23:03:36  [23:03:36] MGR acquire idx=41 total=5
+23:03:36  [23:03:36] FEEDCOLL scrollTo idx=42 y=45360.0 items=58
+23:03:36  [23:03:36] FEEDCOLL swipe down -> switch
+23:03:36  [23:03:36] FEEDCOLL scrollTo idx=42 y=45360.0 items=58
+23:03:36  [23:03:36] FEEDCOLL swipe down -> switch
+23:03:36  [23:03:36] FEEDCOLL scrollTo idx=42 y=45360.0 items=58
+23:03:36  [23:03:36] FEEDCOLL swipe down -> switch
+23:03:36  [23:03:36] FEEDCOLL scrollTo idx=42 y=45360.0 items=58
+23:03:36  [23:03:36] FEEDCOLL swipe down -> switch
+23:03:36  [23:03:36] DMLOAD id=7703877339164424633 dur=107834
+23:03:36  [23:03:36] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:03:36  [23:03:36] DANM get id=7703877339164424633 [0-20s] ttwid=127
+23:03:36  [23:03:36] FEEDCOLL scrollTo idx=42 y=45360.0 items=58
+23:03:36  [23:03:36] FEEDCOLL swipe down -> switch
+23:03:37  [23:03:36] FEEDCOLL scrollTo idx=42 y=45360.0 items=58
+23:03:37  [23:03:36] FEEDCOLL swipe down -> switch
+23:03:38  [23:03:37] MGR ready idx=41
+23:03:38  [23:03:38] ENGINE next -> index=43
+23:03:38  [23:03:38] MGR evict idx=40
+23:03:38  [23:03:38] MGR url idx=45 src=static-stale-no-redirect age=541s
+23:03:38  [23:03:38] MGR acquire idx=45 total=5
+23:03:38  [23:03:38] FEEDCOLL scrollTo idx=43 y=46440.0 items=58
+23:03:38  [23:03:38] ENGINE next -> index=44
+23:03:38  [23:03:38] MGR evict idx=41
+23:03:38  [23:03:38] MGR url idx=46 src=static-stale-no-redirect age=541s
+23:03:38  [23:03:38] MGR acquire idx=46 total=5
+23:03:38  [23:03:38] FEEDCOLL scrollTo idx=44 y=47520.0 items=58
+23:03:43  [23:03:43] ENGINE next -> index=45
+23:03:43  [23:03:43] MGR evict idx=42
+23:03:43  [23:03:43] MGR url idx=47 src=static-stale-no-redirect age=546s
+23:03:43  [23:03:43] MGR acquire idx=47 total=5
+23:03:43  [23:03:43] FEEDCOLL scrollTo idx=45 y=48600.0 items=58
+23:03:43  [23:03:43] FEEDCOLL scrollTo idx=45 y=48600.0 items=58
+23:03:43  [23:03:43] FEEDCOLL scrollTo idx=45 y=48600.0 items=58
+23:03:45  [23:03:45] WATCH repair idx=45 reason=idle
+23:03:46  [23:03:45] MGR rebuild idx=45 (redirect)
+23:03:46  [23:03:45] MGR url idx=45 src=static-stale-no-redirect age=548s
+23:03:46  [23:03:45] MGR acquire idx=45 total=5
+23:03:48  [23:03:48] SETTINGS panel open (menu #1)
+23:03:48  [23:03:48] DANM segment [0-20s] fail http=-1
+23:03:49  [23:03:48] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:03:49  [23:03:48] DANM get id=7703877339164424633 [20-40s] ttwid=127
+23:03:49  [23:03:49] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:03:49  [23:03:49] DANM get id=7703877339164424633 [40-60s] ttwid=127
+23:03:49  [23:03:49] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:03:49  [23:03:49] DANM get id=7703877339164424633 [60-80s] ttwid=127
+23:03:50  [23:03:49] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:03:50  [23:03:49] DANM get id=7703877339164424633 [80-100s] ttwid=127
+23:03:50  [23:03:50] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:03:50  [23:03:50] DANM get id=7703877339164424633 [100-107s] ttwid=127
+23:03:50  [23:03:50] DANM retry 1 failed segments id=7703877339164424633
+23:03:50  [23:03:50] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:03:50  [23:03:50] DANM get id=7703877339164424633 [0-20s] ttwid=127
+23:03:51  [23:03:51] DANM all-segments done id=7703877339164424633 total=84 retry=1
+23:03:51  [23:03:51] DMLOAD done id=7703877339164424633 total=84
+23:03:52  [23:03:52] SETTINGS panel auto-hide (3s idle)
+23:03:53  [23:03:53] WATCH skip idx=45 reason=idle streak=1
+23:03:54  [23:03:53] ENGINE next -> index=46
+23:03:54  [23:03:53] MGR evict idx=43
+23:03:54  [23:03:53] MGR url idx=48 src=static-stale-no-redirect age=460s
+23:03:54  [23:03:53] MGR acquire idx=48 total=5
+23:03:54  [23:03:53] FEEDCOLL scrollTo idx=46 y=49680.0 items=58
+23:03:56  [23:03:56] WATCH repair idx=46 reason=idle
+23:03:57  [23:03:56] MGR rebuild idx=46 (redirect)
+23:03:57  [23:03:56] MGR url idx=46 src=static-stale-no-redirect age=559s
+23:03:57  [23:03:56] MGR acquire idx=46 total=5
+23:04:00  [23:04:00] QUICK panel open (ok) mix=1
+23:04:03  [23:04:02] QUICK select back-to-feed
+23:04:03  [23:04:02] ENGINE removeWorks anchor=40 count=4 jump=41 total=54
+23:04:03  [23:04:02] FEEDCOLL works jump -> idx=41 (wait items)
+23:04:03  [23:04:02] MGR evict idx=45
+23:04:03  [23:04:02] MGR evict idx=47
+23:04:03  [23:04:02] MGR evict idx=46
+23:04:03  [23:04:02] MGR evict idx=48
+23:04:03  [23:04:02] MGR evict idx=44
+23:04:03  [23:04:02] MGR url idx=41 src=static-stale-no-redirect age=565s
+23:04:03  [23:04:02] MGR acquire idx=41 total=1
+23:04:03  [23:04:02] MGR cold-start defer neighbors=[39, 40, 42, 43]
+23:04:03  [23:04:02] FEEDCOLL scrollTo idx=41 y=44280.0 items=54
+23:04:03  [23:04:03] MGR url idx=42 src=static-stale-no-redirect age=566s
+23:04:03  [23:04:03] MGR acquire idx=42 total=2
+23:04:05  [23:04:05] WATCH repair idx=41 reason=idle
+23:04:06  [23:04:05] MGR rebuild idx=41 (redirect)
+23:04:06  [23:04:05] MGR url idx=41 src=static-stale-no-redirect age=568s
+23:04:06  [23:04:05] MGR acquire idx=41 total=2
+23:04:09  [23:04:08] FEEDCOLL seek -10.0s -> 0.0
+23:04:09  [23:04:09] FEEDCOLL seek -10.0s -> 0.0
+23:04:09  [23:04:09] ENGINE next -> index=42
+23:04:09  [23:04:09] MGR url idx=40 src=static-stale-no-redirect age=572s
+23:04:09  [23:04:09] MGR acquire idx=40 total=3
+23:04:09  [23:04:09] MGR url idx=43 src=static-stale-no-redirect age=572s
+23:04:09  [23:04:09] MGR acquire idx=43 total=4
+23:04:09  [23:04:09] MGR url idx=44 src=static-stale-no-redirect age=475s
+23:04:09  [23:04:09] MGR acquire idx=44 total=5
+23:04:09  [23:04:09] FEEDCOLL scrollTo idx=42 y=45360.0 items=54
+23:04:11  [23:04:11] WATCH repair idx=42 reason=idle
+23:04:12  [23:04:11] MGR rebuild idx=42 (redirect)
+23:04:12  [23:04:11] MGR url idx=42 src=static-stale-no-redirect age=574s
+23:04:12  [23:04:11] MGR acquire idx=42 total=5
+23:04:16  [23:04:16] ENGINE next -> index=43
+23:04:16  [23:04:16] MGR evict idx=40
+23:04:16  [23:04:16] MGR url idx=45 src=static-stale-no-redirect age=483s
+23:04:16  [23:04:16] MGR acquire idx=45 total=5
+23:04:16  [23:04:16] FEEDCOLL scrollTo idx=43 y=46440.0 items=54
+23:04:16  [23:04:16] FEEDCOLL scrollTo idx=43 y=46440.0 items=54
+23:04:18  [23:04:18] WATCH repair idx=43 reason=idle
+23:04:19  [23:04:18] MGR rebuild idx=43 (redirect)
+23:04:19  [23:04:18] MGR url idx=43 src=static-stale-no-redirect age=581s
+23:04:19  [23:04:18] MGR acquire idx=43 total=5
+23:04:26  [23:04:26] WATCH skip idx=43 reason=idle streak=1
+23:04:27  [23:04:26] ENGINE next -> index=44
+23:04:27  [23:04:26] MGR evict idx=41
+23:04:27  [23:04:26] MGR url idx=46 src=static-stale-no-redirect age=493s
+23:04:27  [23:04:26] MGR acquire idx=46 total=5
+23:04:27  [23:04:26] FEEDCOLL scrollTo idx=44 y=47520.0 items=54
+23:04:29  [23:04:29] WATCH repair idx=44 reason=idle
+23:04:30  [23:04:29] MGR rebuild idx=44 (redirect)
+23:04:30  [23:04:29] MGR url idx=44 src=static-stale-no-redirect age=496s
+23:04:30  [23:04:29] MGR acquire idx=44 total=5
+23:04:30  [23:04:29] ENGINE next -> index=45
+23:04:30  [23:04:29] MGR evict idx=42
+23:04:30  [23:04:29] MGR url idx=47 src=static-stale-no-redirect age=496s
+23:04:30  [23:04:29] MGR acquire idx=47 total=5
+23:04:30  [23:04:29] FEEDCOLL scrollTo idx=45 y=48600.0 items=54
+23:04:31  [23:04:31] ENGINE next -> index=46
+23:04:31  [23:04:31] MGR evict idx=43
+23:04:31  [23:04:31] MGR url idx=48 src=static-stale-no-redirect age=486s
+23:04:31  [23:04:31] MGR acquire idx=48 total=5
+23:04:31  [23:04:31] FEEDCOLL scrollTo idx=46 y=49680.0 items=54
+23:04:31  [23:04:31] ENGINE next -> index=47
+23:04:31  [23:04:31] ENGINE needMore (index=47 count=54)
+23:04:31  [23:04:31] SIGNER sign path=/aweme/v1/web/tab/feed/ pf=default a_bogus len=180
+23:04:31  [23:04:31] FEED web GET refresh_index=11 cold=0 bogus_len=180 ttwid=127
+23:04:31  [23:04:31] MGR evict idx=44
+23:04:31  [23:04:31] MGR url idx=49 src=static-stale-no-redirect age=486s
+23:04:31  [23:04:31] MGR acquire idx=49 total=5
+23:04:31  [23:04:31] FEEDCOLL scrollTo idx=47 y=50760.0 items=54
+23:04:32  [23:04:32] ENGINE prev -> index=46
+23:04:32  [23:04:32] MGR evict idx=49
+23:04:32  [23:04:32] MGR url idx=44 src=static-stale-no-redirect age=499s
+23:04:32  [23:04:32] MGR acquire idx=44 total=5
+23:04:32  [23:04:32] FEEDCOLL scrollTo idx=46 y=49680.0 items=54
+23:04:34  [23:04:34] ENGINE next -> index=47
+23:04:34  [23:04:34] MGR evict idx=44
+23:04:34  [23:04:34] MGR url idx=49 src=static-stale-no-redirect age=489s
+23:04:34  [23:04:34] MGR acquire idx=49 total=5
+23:04:34  [23:04:34] FEEDCOLL scrollTo idx=47 y=50760.0 items=54
+23:04:35  [23:04:35] FEED web page refresh_index=11: awemes=6 usable=6 filtered=0 total_seen=60
+23:04:35  [23:04:35] ENGINE merge total=60 index=47 replace=false auto=false redirect=0
+23:04:36  [23:04:36] ENGINE next -> index=48
+23:04:36  [23:04:36] MGR evict idx=45
+23:04:36  [23:04:36] MGR url idx=50 src=static-stale-no-redirect age=491s
+23:04:36  [23:04:36] MGR acquire idx=50 total=5
+23:04:36  [23:04:36] FEEDCOLL scrollTo idx=48 y=51840.0 items=60
+23:04:36  [23:04:36] FEEDCOLL scrollTo idx=48 y=51840.0 items=60
+23:04:38  [23:04:38] WATCH repair idx=48 reason=idle
+23:04:39  [23:04:38] MGR rebuild idx=48 (redirect)
+23:04:39  [23:04:38] MGR url idx=48 src=static-stale-no-redirect age=493s
+23:04:39  [23:04:38] MGR acquire idx=48 total=5
+23:04:46  [23:04:46] WATCH skip idx=48 reason=idle streak=1
+23:04:47  [23:04:46] ENGINE next -> index=49
+23:04:47  [23:04:46] MGR evict idx=46
+23:04:47  [23:04:46] MGR url idx=51 src=static-stale-no-redirect age=501s
+23:04:47  [23:04:46] MGR acquire idx=51 total=5
+23:04:47  [23:04:46] FEEDCOLL scrollTo idx=49 y=52920.0 items=60
+23:04:49  [23:04:49] WATCH repair idx=49 reason=idle
+23:04:50  [23:04:49] MGR rebuild idx=49 (redirect)
+23:04:50  [23:04:49] MGR url idx=49 src=static-stale-no-redirect age=504s
+23:04:55  [23:04:55] MGR acquire idx=49 total=5
+23:05:01  [23:05:01] MGR ready idx=51
+23:05:01  [23:05:01] MGR ready idx=48
+23:05:02  [23:05:02] DMLOAD id=7705771784825490729 dur=561808
+23:05:02  [23:05:02] MGR ready idx=49
+23:05:02  [23:05:02] MGR ready idx=47
+23:05:02  [23:05:02] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:02  [23:05:02] DANM get id=7705771784825490729 [0-20s] ttwid=127
+23:05:03  [23:05:02] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:03  [23:05:02] DANM get id=7705771784825490729 [20-40s] ttwid=127
+23:05:03  [23:05:02] MGR ready idx=50
+23:05:03  [23:05:03] DMSYNC t=0s due=0 marked=0 items=21 stall=3
+23:05:03  [23:05:03] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:03  [23:05:03] DANM get id=7705771784825490729 [40-60s] ttwid=127
+23:05:03  [23:05:03] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:03  [23:05:03] DANM get id=7705771784825490729 [60-80s] ttwid=127
+23:05:03  [23:05:03] WATCH healthy idx=49 auto-skip streak reset
+23:05:04  [23:05:03] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:04  [23:05:03] DANM get id=7705771784825490729 [80-100s] ttwid=127
+23:05:04  [23:05:04] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:04  [23:05:04] DANM get id=7705771784825490729 [100-120s] ttwid=127
+23:05:04  [23:05:04] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:04  [23:05:04] DANM get id=7705771784825490729 [120-140s] ttwid=127
+23:05:05  [23:05:04] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:05  [23:05:04] DANM get id=7705771784825490729 [140-160s] ttwid=127
+23:05:05  [23:05:05] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:05  [23:05:05] DANM get id=7705771784825490729 [160-180s] ttwid=127
+23:05:05  [23:05:05] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:05  [23:05:05] DANM get id=7705771784825490729 [180-200s] ttwid=127
+23:05:05  [23:05:05] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:05  [23:05:05] DANM get id=7705771784825490729 [200-220s] ttwid=127
+23:05:06  [23:05:05] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:06  [23:05:05] DANM get id=7705771784825490729 [220-240s] ttwid=127
+23:05:06  [23:05:06] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:06  [23:05:06] DANM get id=7705771784825490729 [240-260s] ttwid=127
+23:05:06  [23:05:06] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:07  [23:05:06] DANM get id=7705771784825490729 [260-280s] ttwid=127
+23:05:07  [23:05:07] DMSYNC t=4s due=0 marked=1 items=58 stall=13
+23:05:07  [23:05:07] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:07  [23:05:07] DANM get id=7705771784825490729 [280-300s] ttwid=127
+23:05:07  [23:05:07] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:07  [23:05:07] DANM get id=7705771784825490729 [300-320s] ttwid=127
+23:05:07  [23:05:07] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:07  [23:05:07] DANM get id=7705771784825490729 [320-340s] ttwid=127
+23:05:08  [23:05:07] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:08  [23:05:07] DANM get id=7705771784825490729 [340-360s] ttwid=127
+23:05:08  [23:05:08] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:08  [23:05:08] DANM get id=7705771784825490729 [360-380s] ttwid=127
+23:05:08  [23:05:08] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:08  [23:05:08] DANM get id=7705771784825490729 [380-400s] ttwid=127
+23:05:09  [23:05:08] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:09  [23:05:08] DANM get id=7705771784825490729 [400-420s] ttwid=127
+23:05:09  [23:05:09] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:09  [23:05:09] DANM get id=7705771784825490729 [420-440s] ttwid=127
+23:05:09  [23:05:09] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:09  [23:05:09] DANM get id=7705771784825490729 [440-460s] ttwid=127
+23:05:10  [23:05:09] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:10  [23:05:09] DANM get id=7705771784825490729 [460-480s] ttwid=127
+23:05:10  [23:05:10] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:10  [23:05:10] DANM get id=7705771784825490729 [480-500s] ttwid=127
+23:05:10  [23:05:10] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:10  [23:05:10] DANM get id=7705771784825490729 [500-520s] ttwid=127
+23:05:10  [23:05:10] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:11  [23:05:10] DANM get id=7705771784825490729 [520-540s] ttwid=127
+23:05:11  [23:05:11] DMSYNC t=8s due=0 marked=5 items=64 stall=4
+23:05:11  [23:05:11] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:11  [23:05:11] DANM get id=7705771784825490729 [540-560s] ttwid=127
+23:05:11  [23:05:11] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:11  [23:05:11] DANM get id=7705771784825490729 [560-561s] ttwid=127
+23:05:11  [23:05:11] DANM all-segments done id=7705771784825490729 total=64 retry=0
+23:05:11  [23:05:11] DMLOAD done id=7705771784825490729 total=64
+23:05:15  [23:05:15] DMSYNC t=12s due=0 marked=7 items=64 stall=5
+23:05:19  [23:05:19] DMSYNC t=16s due=0 marked=9 items=64 stall=0
+23:05:22  [23:05:22] ENGINE next -> index=50
+23:05:22  [23:05:22] MGR evict idx=47
+23:05:22  [23:05:22] MGR url idx=52 src=static-stale-no-redirect age=537s
+23:05:22  [23:05:22] MGR acquire idx=52 total=5
+23:05:22  [23:05:22] FEEDCOLL scrollTo idx=50 y=54000.0 items=60
+23:05:22  [23:05:22] FEEDCOLL swipe up -> switch
+23:05:22  [23:05:22] FEEDCOLL scrollTo idx=50 y=54000.0 items=60
+23:05:22  [23:05:22] FEEDCOLL swipe up -> switch
+23:05:22  [23:05:22] FEEDCOLL scrollTo idx=50 y=54000.0 items=60
+23:05:22  [23:05:22] FEEDCOLL swipe up -> switch
+23:05:22  [23:05:22] FEEDCOLL scrollTo idx=50 y=54000.0 items=60
+23:05:22  [23:05:22] FEEDCOLL swipe up -> switch
+23:05:22  [23:05:22] FEEDCOLL scrollTo idx=50 y=54000.0 items=60
+23:05:22  [23:05:22] FEEDCOLL swipe up -> switch
+23:05:23  [23:05:22] DMLOAD id=7708682807752625459 dur=777067
+23:05:23  [23:05:22] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:23  [23:05:22] DANM get id=7708682807752625459 [0-20s] ttwid=127
+23:05:23  [23:05:23] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:23  [23:05:23] DANM get id=7708682807752625459 [20-40s] ttwid=127
+23:05:23  [23:05:23] MGR ready idx=52
+23:05:23  [23:05:23] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:23  [23:05:23] DANM get id=7708682807752625459 [40-60s] ttwid=127
+23:05:24  [23:05:23] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:24  [23:05:23] DANM get id=7708682807752625459 [60-80s] ttwid=127
+23:05:24  [23:05:24] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:24  [23:05:24] DANM get id=7708682807752625459 [80-100s] ttwid=127
+23:05:24  [23:05:24] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:24  [23:05:24] DANM get id=7708682807752625459 [100-120s] ttwid=127
+23:05:24  [23:05:24] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:24  [23:05:24] DANM get id=7708682807752625459 [120-140s] ttwid=127
+23:05:25  [23:05:24] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:25  [23:05:24] DANM get id=7708682807752625459 [140-160s] ttwid=127
+23:05:25  [23:05:25] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:25  [23:05:25] DANM get id=7708682807752625459 [160-180s] ttwid=127
+23:05:25  [23:05:25] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:25  [23:05:25] DANM get id=7708682807752625459 [180-200s] ttwid=127
+23:05:26  [23:05:25] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:26  [23:05:25] DANM get id=7708682807752625459 [200-220s] ttwid=127
+23:05:26  [23:05:26] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:26  [23:05:26] DANM get id=7708682807752625459 [220-240s] ttwid=127
+23:05:26  [23:05:26] ENGINE next -> index=51
+23:05:26  [23:05:26] MGR evict idx=48
+23:05:26  [23:05:26] MGR url idx=53 src=static-stale-no-redirect age=541s
+23:05:26  [23:05:26] MGR acquire idx=53 total=5
+23:05:26  [23:05:26] FEEDCOLL scrollTo idx=51 y=55080.0 items=60
+23:05:26  [23:05:26] FEEDCOLL swipe up -> switch
+23:05:26  [23:05:26] FEEDCOLL scrollTo idx=51 y=55080.0 items=60
+23:05:26  [23:05:26] FEEDCOLL swipe up -> switch
+23:05:26  [23:05:26] FEEDCOLL scrollTo idx=51 y=55080.0 items=60
+23:05:26  [23:05:26] FEEDCOLL swipe up -> switch
+23:05:26  [23:05:26] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:26  [23:05:26] DANM get id=7708682807752625459 [240-260s] ttwid=127
+23:05:26  [23:05:26] DMLOAD id=7707688547964210483 dur=140434
+23:05:26  [23:05:26] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:26  [23:05:26] DANM get id=7707688547964210483 [0-20s] ttwid=127
+23:05:27  [23:05:26] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:27  [23:05:26] DANM get id=7708682807752625459 [260-280s] ttwid=127
+23:05:27  [23:05:26] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:27  [23:05:26] DANM get id=7707688547964210483 [20-40s] ttwid=127
+23:05:27  [23:05:27] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:27  [23:05:27] DANM get id=7708682807752625459 [280-300s] ttwid=127
+23:05:27  [23:05:27] MGR ready idx=53
+23:05:27  [23:05:27] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:27  [23:05:27] DANM get id=7707688547964210483 [40-60s] ttwid=127
+23:05:27  [23:05:27] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:27  [23:05:27] DANM get id=7708682807752625459 [300-320s] ttwid=127
+23:05:27  [23:05:27] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:27  [23:05:27] DANM get id=7707688547964210483 [60-80s] ttwid=127
+23:05:27  [23:05:27] DMSYNC t=0s due=0 marked=2 items=121 stall=0
+23:05:28  [23:05:27] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:28  [23:05:27] DANM get id=7708682807752625459 [320-340s] ttwid=127
+23:05:28  [23:05:27] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:28  [23:05:27] DANM get id=7707688547964210483 [80-100s] ttwid=127
+23:05:28  [23:05:28] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:28  [23:05:28] DANM get id=7708682807752625459 [340-360s] ttwid=127
+23:05:28  [23:05:28] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:28  [23:05:28] DANM get id=7707688547964210483 [100-120s] ttwid=127
+23:05:28  [23:05:28] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:28  [23:05:28] DANM get id=7708682807752625459 [360-380s] ttwid=127
+23:05:28  [23:05:28] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:28  [23:05:28] DANM get id=7707688547964210483 [120-140s] ttwid=127
+23:05:28  [23:05:28] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:28  [23:05:28] DANM get id=7708682807752625459 [380-400s] ttwid=127
+23:05:29  [23:05:28] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:29  [23:05:28] DANM get id=7707688547964210483 [140-140s] ttwid=127
+23:05:29  [23:05:29] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:29  [23:05:29] DANM get id=7708682807752625459 [400-420s] ttwid=127
+23:05:29  [23:05:29] DANM all-segments done id=7707688547964210483 total=204 retry=0
+23:05:29  [23:05:29] DMLOAD done id=7707688547964210483 total=204
+23:05:29  [23:05:29] ENGINE next -> index=52
+23:05:29  [23:05:29] MGR evict idx=49
+23:05:29  [23:05:29] MGR url idx=54 src=static age=53s
+23:05:29  [23:05:29] MGR acquire idx=54 total=5
+23:05:29  [23:05:29] FEEDCOLL scrollTo idx=52 y=56160.0 items=60
+23:05:29  [23:05:29] FEEDCOLL swipe up -> switch
+23:05:29  [23:05:29] FEEDCOLL scrollTo idx=52 y=56160.0 items=60
+23:05:29  [23:05:29] FEEDCOLL swipe up -> switch
+23:05:29  [23:05:29] FEEDCOLL scrollTo idx=52 y=56160.0 items=60
+23:05:29  [23:05:29] FEEDCOLL swipe up -> switch
+23:05:29  [23:05:29] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:29  [23:05:29] DANM get id=7708682807752625459 [420-440s] ttwid=127
+23:05:29  [23:05:29] DMLOAD id=7703182555872267555 dur=637436
+23:05:29  [23:05:29] MGR ready idx=54
+23:05:29  [23:05:29] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:29  [23:05:29] DANM get id=7703182555872267555 [0-20s] ttwid=127
+23:05:29  [23:05:29] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:29  [23:05:29] DANM get id=7708682807752625459 [440-460s] ttwid=127
+23:05:29  [23:05:29] DMSYNC t=0s due=0 marked=0 items=85 stall=16
+23:05:30  [23:05:29] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:30  [23:05:29] DANM get id=7703182555872267555 [20-40s] ttwid=127
+23:05:30  [23:05:29] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:30  [23:05:29] DANM get id=7708682807752625459 [460-480s] ttwid=127
+23:05:30  [23:05:30] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:30  [23:05:30] DANM get id=7703182555872267555 [40-60s] ttwid=127
+23:05:30  [23:05:30] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:30  [23:05:30] DANM get id=7708682807752625459 [480-500s] ttwid=127
+23:05:30  [23:05:30] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:30  [23:05:30] DANM get id=7703182555872267555 [60-80s] ttwid=127
+23:05:30  [23:05:30] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:30  [23:05:30] DANM get id=7708682807752625459 [500-520s] ttwid=127
+23:05:31  [23:05:30] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:31  [23:05:30] DANM get id=7708682807752625459 [520-540s] ttwid=127
+23:05:31  [23:05:30] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:31  [23:05:30] DANM get id=7703182555872267555 [80-100s] ttwid=127
+23:05:31  [23:05:31] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:31  [23:05:31] DANM get id=7708682807752625459 [540-560s] ttwid=127
+23:05:31  [23:05:31] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:31  [23:05:31] DANM get id=7703182555872267555 [100-120s] ttwid=127
+23:05:31  [23:05:31] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:31  [23:05:31] DANM get id=7708682807752625459 [560-580s] ttwid=127
+23:05:31  [23:05:31] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:31  [23:05:31] DANM get id=7703182555872267555 [120-140s] ttwid=127
+23:05:32  [23:05:31] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:32  [23:05:31] DANM get id=7708682807752625459 [580-600s] ttwid=127
+23:05:32  [23:05:31] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:32  [23:05:31] DANM get id=7703182555872267555 [140-160s] ttwid=127
+23:05:32  [23:05:32] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:32  [23:05:32] DANM get id=7708682807752625459 [600-620s] ttwid=127
+23:05:32  [23:05:32] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:32  [23:05:32] DANM get id=7703182555872267555 [160-180s] ttwid=127
+23:05:32  [23:05:32] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:32  [23:05:32] DANM get id=7708682807752625459 [620-640s] ttwid=127
+23:05:32  [23:05:32] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:32  [23:05:32] DANM get id=7703182555872267555 [180-200s] ttwid=127
+23:05:32  [23:05:32] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:32  [23:05:32] DANM get id=7708682807752625459 [640-660s] ttwid=127
+23:05:32  [23:05:32] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:32  [23:05:32] DANM get id=7703182555872267555 [200-220s] ttwid=127
+23:05:33  [23:05:33] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:33  [23:05:33] DANM get id=7708682807752625459 [660-680s] ttwid=127
+23:05:33  [23:05:33] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:33  [23:05:33] DANM get id=7703182555872267555 [220-240s] ttwid=127
+23:05:33  [23:05:33] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:33  [23:05:33] DANM get id=7708682807752625459 [680-700s] ttwid=127
+23:05:33  [23:05:33] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:33  [23:05:33] DANM get id=7703182555872267555 [240-260s] ttwid=127
+23:05:33  [23:05:33] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:33  [23:05:33] DANM get id=7708682807752625459 [700-720s] ttwid=127
+23:05:33  [23:05:33] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:33  [23:05:33] DANM get id=7703182555872267555 [260-280s] ttwid=127
+23:05:33  [23:05:33] DMSYNC t=4s due=0 marked=7 items=383 stall=4
+23:05:34  [23:05:33] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:34  [23:05:33] DANM get id=7708682807752625459 [720-740s] ttwid=127
+23:05:34  [23:05:33] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:34  [23:05:33] DANM get id=7703182555872267555 [280-300s] ttwid=127
+23:05:34  [23:05:34] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:34  [23:05:34] DANM get id=7708682807752625459 [740-760s] ttwid=127
+23:05:34  [23:05:34] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:34  [23:05:34] DANM get id=7703182555872267555 [300-320s] ttwid=127
+23:05:34  [23:05:34] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:34  [23:05:34] DANM get id=7708682807752625459 [760-777s] ttwid=127
+23:05:34  [23:05:34] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:34  [23:05:34] DANM get id=7703182555872267555 [320-340s] ttwid=127
+23:05:35  [23:05:34] DANM all-segments done id=7708682807752625459 total=216 retry=0
+23:05:35  [23:05:34] DMLOAD done id=7708682807752625459 total=216
+23:05:35  [23:05:34] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:35  [23:05:34] DANM get id=7703182555872267555 [340-360s] ttwid=127
+23:05:35  [23:05:35] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:35  [23:05:35] DANM get id=7703182555872267555 [360-380s] ttwid=127
+23:05:35  [23:05:35] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:35  [23:05:35] DANM get id=7703182555872267555 [380-400s] ttwid=127
+23:05:36  [23:05:35] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:36  [23:05:35] DANM get id=7703182555872267555 [400-420s] ttwid=127
+23:05:36  [23:05:36] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:36  [23:05:36] DANM get id=7703182555872267555 [420-440s] ttwid=127
+23:05:36  [23:05:36] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:36  [23:05:36] DANM get id=7703182555872267555 [440-460s] ttwid=127
+23:05:37  [23:05:36] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:37  [23:05:36] DANM get id=7703182555872267555 [460-480s] ttwid=127
+23:05:37  [23:05:37] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:37  [23:05:37] DANM get id=7703182555872267555 [480-500s] ttwid=127
+23:05:37  [23:05:37] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:37  [23:05:37] DANM get id=7703182555872267555 [500-520s] ttwid=127
+23:05:37  [23:05:37] DMSYNC t=8s due=0 marked=18 items=566 stall=0
+23:05:38  [23:05:37] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:38  [23:05:37] DANM get id=7703182555872267555 [520-540s] ttwid=127
+23:05:38  [23:05:38] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:38  [23:05:38] DANM get id=7703182555872267555 [540-560s] ttwid=127
+23:05:38  [23:05:38] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:38  [23:05:38] DANM get id=7703182555872267555 [560-580s] ttwid=127
+23:05:38  [23:05:38] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:39  [23:05:38] DANM get id=7703182555872267555 [580-600s] ttwid=127
+23:05:39  [23:05:39] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:39  [23:05:39] DANM get id=7703182555872267555 [600-620s] ttwid=127
+23:05:39  [23:05:39] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:05:39  [23:05:39] DANM get id=7703182555872267555 [620-637s] ttwid=127
+23:05:39  [23:05:39] DANM all-segments done id=7703182555872267555 total=628 retry=0
+23:05:39  [23:05:39] DMLOAD done id=7703182555872267555 total=628
+23:05:41  [23:05:41] DMSYNC t=12s due=1 marked=28 items=628 stall=0
+23:05:45  [23:05:45] DMSYNC t=16s due=0 marked=41 items=628 stall=2
+23:05:49  [23:05:49] DMSYNC t=20s due=0 marked=59 items=628 stall=0
+23:05:53  [23:05:53] DMSYNC t=24s due=0 marked=68 items=628 stall=0
+23:05:57  [23:05:57] DMSYNC t=28s due=0 marked=74 items=628 stall=0
+23:06:01  [23:06:01] DMSYNC t=32s due=0 marked=85 items=628 stall=0
+23:06:05  [23:06:05] DMSYNC t=36s due=0 marked=96 items=628 stall=1
+23:06:09  [23:06:09] DMSYNC t=40s due=0 marked=105 items=628 stall=0
+23:06:13  [23:06:13] DMSYNC t=44s due=0 marked=110 items=628 stall=3
+23:06:17  [23:06:17] DMSYNC t=48s due=0 marked=127 items=628 stall=0
+23:06:21  [23:06:21] DMSYNC t=52s due=0 marked=134 items=628 stall=0
+23:06:25  [23:06:25] DMSYNC t=56s due=0 marked=140 items=628 stall=0
+23:06:29  [23:06:29] DMSYNC t=60s due=0 marked=148 items=628 stall=1
+23:06:33  [23:06:33] DMSYNC t=64s due=0 marked=152 items=628 stall=1
+23:06:37  [23:06:37] DMSYNC t=68s due=0 marked=161 items=628 stall=1
+23:06:41  [23:06:41] DMSYNC t=72s due=0 marked=170 items=628 stall=0
+23:06:45  [23:06:45] DMSYNC t=76s due=0 marked=176 items=628 stall=7
+23:06:49  [23:06:49] DMSYNC t=80s due=0 marked=183 items=628 stall=0
+23:06:53  [23:06:53] DMSYNC t=84s due=0 marked=193 items=628 stall=1
+23:06:57  [23:06:57] DMSYNC t=88s due=0 marked=198 items=628 stall=1
+23:07:01  [23:07:01] DMSYNC t=92s due=0 marked=202 items=628 stall=5
+23:07:05  [23:07:05] DMSYNC t=96s due=0 marked=208 items=628 stall=0
+23:07:09  [23:07:09] DMSYNC t=100s due=0 marked=214 items=628 stall=0
+23:07:13  [23:07:13] DMSYNC t=104s due=0 marked=219 items=628 stall=3
+23:07:17  [23:07:17] DMSYNC t=108s due=0 marked=221 items=628 stall=11
+23:07:21  [23:07:21] DMSYNC t=112s due=0 marked=228 items=628 stall=0
+23:07:25  [23:07:25] DMSYNC t=116s due=0 marked=233 items=628 stall=2
+23:07:29  [23:07:29] DMSYNC t=120s due=0 marked=234 items=628 stall=10
+23:07:33  [23:07:33] DMSYNC t=124s due=0 marked=241 items=628 stall=4
+23:07:37  [23:07:37] DMSYNC t=128s due=0 marked=255 items=628 stall=2
+23:07:41  [23:07:41] DMSYNC t=132s due=0 marked=260 items=628 stall=3
+23:07:45  [23:07:45] DMSYNC t=136s due=0 marked=263 items=628 stall=3
+23:07:49  [23:07:49] DMSYNC t=140s due=0 marked=269 items=628 stall=2
+23:07:53  [23:07:53] DMSYNC t=144s due=0 marked=270 items=628 stall=6
+23:07:57  [23:07:57] DMSYNC t=148s due=0 marked=272 items=628 stall=5
+23:08:01  [23:08:01] DMSYNC t=152s due=0 marked=273 items=628 stall=12
+23:08:05  [23:08:05] DMSYNC t=156s due=0 marked=275 items=628 stall=15
+23:08:09  [23:08:09] DMSYNC t=160s due=0 marked=276 items=628 stall=13
+23:08:13  [23:08:13] DMSYNC t=164s due=0 marked=286 items=628 stall=2
+23:08:17  [23:08:17] DMSYNC t=168s due=0 marked=288 items=628 stall=7
+23:08:21  [23:08:21] DMSYNC t=172s due=0 marked=289 items=628 stall=14
+23:08:25  [23:08:25] DMSYNC t=176s due=0 marked=292 items=628 stall=1
+23:08:29  [23:08:29] DMSYNC t=180s due=0 marked=295 items=628 stall=10
+23:08:33  [23:08:33] DMSYNC t=184s due=0 marked=302 items=628 stall=3
+23:08:37  [23:08:37] DMSYNC t=188s due=0 marked=309 items=628 stall=3
+23:08:41  [23:08:41] DMSYNC t=192s due=0 marked=310 items=628 stall=7
+23:08:45  [23:08:45] DMSYNC t=196s due=0 marked=314 items=628 stall=1
+23:08:49  [23:08:49] DMSYNC t=200s due=0 marked=317 items=628 stall=6
+23:08:53  [23:08:53] DMSYNC t=204s due=0 marked=321 items=628 stall=1
+23:08:57  [23:08:57] DMSYNC t=208s due=0 marked=324 items=628 stall=0
+23:09:01  [23:09:01] DMSYNC t=212s due=0 marked=329 items=628 stall=4
+23:09:05  [23:09:05] DMSYNC t=216s due=0 marked=329 items=628 stall=20
+23:09:09  [23:09:09] DMSYNC t=220s due=0 marked=330 items=628 stall=2
+23:09:13  [23:09:13] DMSYNC t=224s due=0 marked=334 items=628 stall=6
+23:09:17  [23:09:17] DMSYNC t=228s due=0 marked=334 items=628 stall=22
+23:09:21  [23:09:21] DMSYNC t=232s due=0 marked=335 items=628 stall=9
+23:09:25  [23:09:25] DMSYNC t=236s due=0 marked=338 items=628 stall=0
+23:09:29  [23:09:29] DMSYNC t=240s due=0 marked=342 items=628 stall=1
+23:09:33  [23:09:33] DMSYNC t=244s due=0 marked=347 items=628 stall=8
+23:09:37  [23:09:37] DMSYNC t=248s due=0 marked=352 items=628 stall=3
+23:09:41  [23:09:41] DMSYNC t=252s due=0 marked=355 items=628 stall=10
+23:09:45  [23:09:45] DMSYNC t=256s due=0 marked=361 items=628 stall=0
+23:09:49  [23:09:49] DMSYNC t=260s due=0 marked=369 items=628 stall=0
+23:09:53  [23:09:53] DMSYNC t=264s due=0 marked=373 items=628 stall=5
+23:09:57  [23:09:57] DMSYNC t=268s due=0 marked=379 items=628 stall=0
+23:10:01  [23:10:01] DMSYNC t=272s due=0 marked=383 items=628 stall=6
+23:10:05  [23:10:05] DMSYNC t=276s due=0 marked=390 items=628 stall=1
+23:10:09  [23:10:09] DMSYNC t=280s due=0 marked=394 items=628 stall=3
+23:10:13  [23:10:13] DMSYNC t=284s due=0 marked=397 items=628 stall=1
+23:10:17  [23:10:17] DMSYNC t=288s due=0 marked=397 items=628 stall=17
+23:10:21  [23:10:21] DMSYNC t=292s due=0 marked=397 items=628 stall=33
+23:10:25  [23:10:25] DMSYNC t=296s due=0 marked=398 items=628 stall=3
+23:10:29  [23:10:29] DMSYNC t=300s due=0 marked=402 items=628 stall=0
+23:10:33  [23:10:33] DMSYNC t=304s due=0 marked=404 items=628 stall=12
+23:10:37  [23:10:37] DMSYNC t=308s due=0 marked=405 items=628 stall=12
+23:10:41  [23:10:41] DMSYNC t=312s due=0 marked=405 items=628 stall=28
+23:10:45  [23:10:45] DMSYNC t=316s due=0 marked=409 items=628 stall=2
+23:10:49  [23:10:49] DMSYNC t=320s due=0 marked=411 items=628 stall=7
+23:10:53  [23:10:53] DMSYNC t=324s due=0 marked=415 items=628 stall=7
+23:10:57  [23:10:57] DMSYNC t=328s due=0 marked=416 items=628 stall=0
+23:11:01  [23:11:01] DMSYNC t=332s due=0 marked=417 items=628 stall=0
+23:11:05  [23:11:05] DMSYNC t=336s due=0 marked=423 items=628 stall=0
+23:11:09  [23:11:09] DMSYNC t=340s due=0 marked=423 items=628 stall=16
+23:11:13  [23:11:13] DMSYNC t=344s due=0 marked=423 items=628 stall=32
+23:11:17  [23:11:17] DMSYNC t=348s due=0 marked=425 items=628 stall=6
+23:11:21  [23:11:21] DMSYNC t=352s due=0 marked=425 items=628 stall=22
+23:11:25  [23:11:25] DMSYNC t=356s due=0 marked=427 items=628 stall=1
+23:11:29  [23:11:29] DMSYNC t=360s due=0 marked=427 items=628 stall=17
+23:11:33  [23:11:33] DMSYNC t=364s due=0 marked=430 items=628 stall=9
+23:11:37  [23:11:37] DMSYNC t=368s due=0 marked=432 items=628 stall=7
+23:11:41  [23:11:41] DMSYNC t=372s due=0 marked=435 items=628 stall=0
+23:11:45  [23:11:45] DMSYNC t=376s due=0 marked=437 items=628 stall=7
+23:11:49  [23:11:49] DMSYNC t=380s due=0 marked=437 items=628 stall=23
+23:11:53  [23:11:53] DMSYNC t=384s due=0 marked=440 items=628 stall=12
+23:11:57  [23:11:57] DMSYNC t=388s due=0 marked=444 items=628 stall=1
+23:12:01  [23:12:01] DMSYNC t=392s due=0 marked=452 items=628 stall=1
+23:12:05  [23:12:05] DMSYNC t=396s due=0 marked=460 items=628 stall=0
+23:12:09  [23:12:09] DMSYNC t=400s due=0 marked=466 items=628 stall=4
+23:12:13  [23:12:13] DMSYNC t=404s due=0 marked=468 items=628 stall=7
+23:12:17  [23:12:17] DMSYNC t=408s due=0 marked=470 items=628 stall=7
+23:12:21  [23:12:21] DMSYNC t=412s due=0 marked=474 items=628 stall=4
+23:12:25  [23:12:25] DMSYNC t=416s due=0 marked=479 items=628 stall=0
+23:12:29  [23:12:29] DMSYNC t=420s due=0 marked=480 items=628 stall=1
+23:12:33  [23:12:33] DMSYNC t=424s due=0 marked=480 items=628 stall=17
+23:12:37  [23:12:37] DMSYNC t=428s due=0 marked=480 items=628 stall=33
+23:12:41  [23:12:41] DMSYNC t=432s due=0 marked=480 items=628 stall=49
+23:12:45  [23:12:45] DMSYNC t=436s due=0 marked=480 items=628 stall=65
+23:12:49  [23:12:49] DMSYNC t=440s due=0 marked=480 items=628 stall=81
+23:12:53  [23:12:53] DMSYNC t=444s due=0 marked=480 items=628 stall=97
+23:12:57  [23:12:57] DMSYNC t=448s due=0 marked=485 items=628 stall=1
+23:13:01  [23:13:01] DMSYNC t=452s due=0 marked=490 items=628 stall=3
+23:13:05  [23:13:05] DMSYNC t=456s due=0 marked=491 items=628 stall=7
+23:13:09  [23:13:09] DMSYNC t=460s due=0 marked=499 items=628 stall=0
+23:13:13  [23:13:13] DMSYNC t=464s due=0 marked=505 items=628 stall=0
+23:13:17  [23:13:17] DMSYNC t=468s due=0 marked=510 items=628 stall=2
+23:13:21  [23:13:21] DMSYNC t=472s due=0 marked=510 items=628 stall=18
+23:13:25  [23:13:25] DMSYNC t=476s due=0 marked=516 items=628 stall=3
+23:13:29  [23:13:29] DMSYNC t=480s due=0 marked=520 items=628 stall=4
+23:13:33  [23:13:33] DMSYNC t=484s due=0 marked=527 items=628 stall=0
+23:13:37  [23:13:37] DMSYNC t=488s due=0 marked=528 items=628 stall=9
+23:13:41  [23:13:41] DMSYNC t=492s due=0 marked=531 items=628 stall=7
+23:13:45  [23:13:45] DMSYNC t=496s due=0 marked=531 items=628 stall=23
+23:13:49  [23:13:49] DMSYNC t=500s due=0 marked=533 items=628 stall=6
+23:13:53  [23:13:53] DMSYNC t=504s due=0 marked=533 items=628 stall=22
+23:13:57  [23:13:57] DMSYNC t=508s due=0 marked=539 items=628 stall=0
+23:14:01  [23:14:01] DMSYNC t=512s due=0 marked=547 items=628 stall=0
+23:14:05  [23:14:05] DMSYNC t=516s due=0 marked=554 items=628 stall=3
+23:14:09  [23:14:09] DMSYNC t=520s due=0 marked=558 items=628 stall=3
+23:14:13  [23:14:13] DMSYNC t=524s due=0 marked=562 items=628 stall=1
+23:14:17  [23:14:17] DMSYNC t=528s due=0 marked=566 items=628 stall=3
+23:14:21  [23:14:21] DMSYNC t=532s due=0 marked=568 items=628 stall=2
+23:14:25  [23:14:25] DMSYNC t=536s due=0 marked=568 items=628 stall=18
+23:14:29  [23:14:29] DMSYNC t=540s due=0 marked=570 items=628 stall=8
+23:14:33  [23:14:33] DMSYNC t=544s due=0 marked=571 items=628 stall=3
+23:14:37  [23:14:37] DMSYNC t=548s due=0 marked=573 items=628 stall=7
+23:14:41  [23:14:41] DMSYNC t=552s due=0 marked=575 items=628 stall=3
+23:14:45  [23:14:45] DMSYNC t=556s due=0 marked=576 items=628 stall=12
+23:14:49  [23:14:49] DMSYNC t=560s due=0 marked=577 items=628 stall=1
+23:14:53  [23:14:53] DMSYNC t=564s due=0 marked=578 items=628 stall=1
+23:14:57  [23:14:57] DMSYNC t=568s due=0 marked=585 items=628 stall=0
+23:15:01  [23:15:01] DMSYNC t=572s due=0 marked=587 items=628 stall=3
+23:15:05  [23:15:05] DMSYNC t=576s due=0 marked=589 items=628 stall=0
+23:15:09  [23:15:09] DMSYNC t=580s due=0 marked=590 items=628 stall=14
+23:15:13  [23:15:13] DMSYNC t=584s due=0 marked=590 items=628 stall=30
+23:15:17  [23:15:17] DMSYNC t=588s due=0 marked=592 items=628 stall=0
+23:15:21  [23:15:21] DMSYNC t=592s due=0 marked=594 items=628 stall=11
+23:15:25  [23:15:25] DMSYNC t=596s due=0 marked=597 items=628 stall=5
+23:15:29  [23:15:29] DMSYNC t=600s due=0 marked=598 items=628 stall=6
+23:15:33  [23:15:33] DMSYNC t=604s due=0 marked=605 items=628 stall=2
+23:15:37  [23:15:37] DMSYNC t=608s due=0 marked=610 items=628 stall=1
+23:15:41  [23:15:41] DMSYNC t=612s due=0 marked=614 items=628 stall=4
+23:15:45  [23:15:45] DMSYNC t=616s due=0 marked=616 items=628 stall=2
+23:15:49  [23:15:49] DMSYNC t=620s due=0 marked=618 items=628 stall=3
+23:15:53  [23:15:53] DMSYNC t=624s due=0 marked=621 items=628 stall=1
+23:15:57  [23:15:57] DMSYNC t=628s due=0 marked=622 items=628 stall=14
+23:16:01  [23:16:01] DMSYNC t=632s due=0 marked=625 items=628 stall=6
+23:16:05  [23:16:05] DMSYNC t=636s due=0 marked=628 items=628 stall=8

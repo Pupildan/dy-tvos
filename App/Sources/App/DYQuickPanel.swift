@@ -908,8 +908,11 @@ extension DYMixScreen: DYWorksCapture.Delegate {
         focused = target ?? mixWorks.first?.id
         DYLog.shared.event("MIXCAP focus anchor=\(anchor.prefix(16)) hit=\(target != nil) n=\(mixWorks.count)")
         if let target {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak self] in
-                self?.scrollProxy?.scrollTo(target, anchor: .center)
+            // ⚠️ DYMixScreen 是 struct（值类型），闭包捕获副本，不能用 [weak self]（CI 编译实锤
+            // "'weak' may only be applied to class..."）。scrollProxy 是 @State，捕获副本写它仍转发到
+            // SwiftUI 存储，scrollTo 照常生效，无引用循环风险。
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                self.scrollProxy?.scrollTo(target, anchor: .center)
             }
         }
     }
