@@ -323,8 +323,16 @@ final class DYProfileClient {
                 if let err { DYLog.shared.log("PROFILE seed err: \(err.localizedDescription)") }
                 self.absorb(resp)
                 self.inflight = false
+                // v236 诊断：seed 200 但 uifid=no 时打出原始 Set-Cookie + jar 全键，
+                // 看 tab/feed 到底有没有下发 UIFID_TEMP（还是被限流/挑战页拦）。
+                let http = (resp as? HTTPURLResponse)?.statusCode ?? -1
+                let raw = (resp as? HTTPURLResponse)?.allHeaderFields["Set-Cookie"] as? String ?? ""
+                DYLog.shared.event("PROFILE seed diag http=\(http) setCookieLen=\(raw.count) setCookie=\(raw.prefix(200)) jar=[\(self.jar.keys.sorted().joined(separator: ","))]")
                 DYLog.shared.log("PROFILE seed done uifid=\(self.jar["UIFID_TEMP"] != nil ? "yes" : "no")")
-                done()
+                // v236 关键竞态修：absorb 的 jar 写是 queue.async，但 done()→fireWorksGET→signedGET
+                // 读 jar 紧跟着在 URLSession queue 同步执行——写还没落罐就读了，uifid 恒空（v235
+                // uifid=no 真根因之一）。派回 profile 串行队列，FIFO 保证 absorb 写先落罐再读。
+                self.queue.async { done() }
             }.resume()
         }
     }

@@ -754,9 +754,14 @@ final class DYPlayerViewController: UIViewController {
     }
 
     private var lastKnownCount = 0
+    /// v236 段结构变化检测（insertWorks/removeWorksSegment 各 bump engine.segmentVersion）。
+    /// 段插在数组中部 + 先 removeWorksSegment 缩小 urls → 增量插尾部会位置错乱（真机合集点选播错条）。
+    /// 检测到版本变化时做全量 reloadData，不再走增量插尾部的翻页路径。
+    private var lastSegmentVersion = 0
 
     private func reloadIfNeeded() {
-        let newCount = PlaybackEngine.shared.urls.count
+        let engine = PlaybackEngine.shared
+        let newCount = engine.urls.count
         guard newCount > 0 else {
             // 空态（v135 源切换后引擎 reset）：视图整体重置，等新源首批
             if lastKnownCount != 0 {
@@ -771,7 +776,19 @@ final class DYPlayerViewController: UIViewController {
             // 首批：全量建池（一次性）
             collectionView.reloadData()
             lastKnownCount = newCount
-            scrollTo(index: PlaybackEngine.shared.index, animated: false)
+            lastSegmentVersion = engine.segmentVersion
+            scrollTo(index: engine.index, animated: false)
+            return
+        }
+        // v236 段结构变化（点作品/合集/回推荐）：全量 reloadData。
+        // 段插在中部 + 可能缩小，增量插尾部会让 collection 位置与 engine 数组错位 → 播错条。
+        if engine.segmentVersion != lastSegmentVersion {
+            lastSegmentVersion = engine.segmentVersion
+            lastKnownCount = newCount
+            collectionView.reloadData()
+            // reload 后滚到 engine 当前位（jump 通知/DYWorksJump 会再精调到选中作品）
+            scrollTo(index: engine.index, animated: false)
+            DYLog.shared.log("FEEDCOLL segment reload count=\(newCount) engineIndex=\(engine.index) segVer=\(engine.segmentVersion)")
             return
         }
         guard newCount > oldCount else { return }
@@ -784,7 +801,7 @@ final class DYPlayerViewController: UIViewController {
         }, completion: nil)
         lastKnownCount = newCount
         // 引擎 index 已在新增范围外时（罕见）校正，正常翻页 index 落在已有区间无需滚动
-        let idx = PlaybackEngine.shared.index
+        let idx = engine.index
         if idx >= newCount {
             scrollTo(index: newCount - 1, animated: false)
         }

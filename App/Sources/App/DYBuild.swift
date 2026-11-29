@@ -4,6 +4,6 @@ import Foundation
 /// 每次交付 version 必须 +1，禁止重复版本号（一个版本号 = 一个唯一构建产物）。
 /// 用户可在设置面板核对当前版本。
 enum DYBuild {
-    static let version = "v235"
-    static let changes = "v235: 修作品原生直连403(合集已200全通1.7MB=platform=Win32的168签名实证有效)。v234真机日志实锤: NATIVE post http=403 'Uifid Not Found'——aweme/post走G0完整链要求uifid, 但UI直走DYWorksCapture、profile(for:)无人调用→DYProfileClient cookie罐恒空(会话无PROFILE seed日志佐证); 修=fetchWorksNative前置ensureUIFID(tab/feed seed下发UIFID_TEMP)+403时1.5s重试一次(防ensureUIFID inflight分支立即放行)。日志证据: NATIVE series/aweme http=200 len=1.75MB(合集完整)但NATIVE post 403→作品仍只有WebView泵首屏42/43条=显示不完整根因"
+    static let version = "v236"
+    static let changes = "v236: 修两个真机UI bug。①合集点选播错条(点选中集却播推荐流下一条,再滑一次才对)=v171只修了jump等insertItems,没修reloadIfNeeded对段变化做增量插尾部的根因——insertWorks把段插数组中部(insertAt=cur+1)且先removeWorksSegment缩小urls,增量insertItems只插尾部=缩小时newCount<=oldCount直接return(collection陈旧)/增长时插尾部但数据在中部=collection位置与engine数组错位,jumpToWorksIndex滚到pos落在错cell。修=PlaybackEngine加segmentVersion(insertWorks/removeWorksSegment各+1,翻页merge不bump),播放层reloadIfNeeded检测到版本变化做全量reloadData不再增量插尾部。②合集进去不定位当前集=callback恒focused=first。修=onAppear记currentAwemeId(=model.awemeId打开时正在播视频id),截获内容按id匹配聚焦+ScrollViewReader.scrollTo居中,匹配不到退回第一集。③作品不全(v235 uifid=no真根因)修竞态=ensureUIFID的seed completion里absorb的jar写是queue.async但done()→fireWorksGET→signedGET读jar紧跟着同步执行(写没落罐就读了uifid恒空),派回profile串行队列FIFO保证absorb写先落罐再读+seed diag日志(http/setCookieLen/jar全键看tab/feed到底下发没下发UIFID_TEMP)"
 }

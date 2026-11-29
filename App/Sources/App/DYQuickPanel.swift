@@ -742,6 +742,9 @@ struct DYMixScreen: View {
     @State private var mixName = ""
     @State private var failed = false
     @State private var loaded = false
+    /// v236 打开合集屏时正在播的视频 id（=当前集）——截获到合集内容后定位焦点+滚动到此集
+    @State private var currentAwemeId = ""
+    @State private var scrollProxy: ScrollViewProxy?
 
     var body: some View {
         ZStack {
@@ -759,6 +762,8 @@ struct DYMixScreen: View {
             loaded = true
             focused = "close"
             mixName = model.mixTitle
+            // v236 记下打开合集屏时正在播的视频 id（=当前集），截获内容后定位到此集
+            currentAwemeId = model.awemeId
             DYWorksCapture.shared.delegate = self
             DYWorksCapture.shared.fetchMix(mixId: model.mixId, awemeId: model.mixAwemeId)
         }
@@ -796,13 +801,17 @@ struct DYMixScreen: View {
                 .focused($focused, equals: "close")
             }
             if !works.isEmpty {
-                ScrollView {
-                    LazyVGrid(columns: [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)], spacing: 16) {
-                        ForEach(works, id: \.id) { w in
-                            workCell(w)
+                ScrollViewReader { proxy in
+                    ScrollView {
+                        LazyVGrid(columns: [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)], spacing: 16) {
+                            ForEach(works, id: \.id) { w in
+                                workCell(w)
+                                    .id(w.id)
+                            }
                         }
+                        .padding(.top, 4)
                     }
-                    .padding(.top, 4)
+                    .onAppear { scrollProxy = proxy }
                 }
             } else if failed {
                 Text("合集内容获取失败（日志 MIXCAP 行有详情），请稍后重试")
@@ -892,8 +901,16 @@ extension DYMixScreen: DYWorksCapture.Delegate {
         self.works = mixWorks
         if !mixName.isEmpty { self.mixName = mixName }
         failed = mixWorks.isEmpty
-        if focused == nil || focused == "close" {
-            focused = mixWorks.first?.id
+        // v236 定位到当前正在播放的那一集（打开合集屏时正在播的视频 id）。
+        // 按 id 匹配；匹配不到（合集内容不含当前集，如跨页未截获）退回第一集。
+        let anchor = currentAwemeId
+        let target = mixWorks.first(where: { $0.id == anchor })?.id
+        focused = target ?? mixWorks.first?.id
+        DYLog.shared.event("MIXCAP focus anchor=\(anchor.prefix(16)) hit=\(target != nil) n=\(mixWorks.count)")
+        if let target {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak self] in
+                self?.scrollProxy?.scrollTo(target, anchor: .center)
+            }
         }
     }
 }

@@ -217,6 +217,13 @@ final class PlaybackEngine: ObservableObject {
     /// 操作=快捷面板「回到推荐」立即 removeWorksSegment 推回正常视频流。
     struct WorksSegment { let anchor: Int; let start: Int; let count: Int }
     private(set) var worksSegment: WorksSegment?
+    /// v236 段结构变化版本号（insertWorks/removeWorksSegment 各 +1）。
+    /// 播放层 reloadIfNeeded 检测到此版本变化时做**全量 reloadData**（而非增量插尾部）。
+    /// 真机实锤（合集点选播错条）：段插在数组中部（insertAt=cur+1）+ 先 removeWorksSegment 缩小 urls，
+    /// 增量 insertItems 只插尾部 → 缩小时 newCount<=oldCount 直接 return（collection 陈旧），
+    /// 增长时插尾部但数据在中部 → collection 位置与 engine 数组错位，jumpToWorksIndex 滚到 pos
+    /// 落在错的 cell → 播推荐流下一条。翻页 merge 不 bump 此版本（增量插尾部对翻页是对的）。
+    private(set) var segmentVersion: Int = 0
 
     /// v174 段插入式重建（v172 版本回归）：作品段插在当前播放位之后 = 已看 feed 前缀 + 作品段 + feed 剩余。
     /// 已有段时先移除旧段再插新段（换作者/换合集场景）。返回选中作品的最终位置。
@@ -290,7 +297,8 @@ final class PlaybackEngine: ObservableObject {
         index = pos
         currentAwemeId = awemeOrder.indices.contains(pos) ? awemeOrder[pos] : ""
         worksSegment = WorksSegment(anchor: cur, start: insertAt, count: wIds.count)
-        DYLog.shared.log("ENGINE insertWorks total=\(newCount) works=\(wIds.count) insertAt=\(insertAt) pos=\(pos) anchor=\(cur)")
+        segmentVersion += 1
+        DYLog.shared.log("ENGINE insertWorks total=\(newCount) works=\(wIds.count) insertAt=\(insertAt) pos=\(pos) anchor=\(cur) segVer=\(segmentVersion)")
         return pos
     }
 
@@ -332,7 +340,8 @@ final class PlaybackEngine: ObservableObject {
         let jump = min(anchor + 1, max(0, awemeOrder.count - 1))
         index = jump
         currentAwemeId = awemeOrder.indices.contains(jump) ? awemeOrder[jump] : ""
-        DYLog.shared.log("ENGINE removeWorks anchor=\(anchor) count=\(count) jump=\(jump) total=\(awemeOrder.count)")
+        segmentVersion += 1
+        DYLog.shared.log("ENGINE removeWorks anchor=\(anchor) count=\(count) jump=\(jump) total=\(awemeOrder.count) segVer=\(segmentVersion)")
         return jump
     }
 
