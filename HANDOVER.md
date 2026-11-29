@@ -1,9 +1,10 @@
-# DYTV 交接文档（v231 · 2026-11-20 更新）
+# DYTV 交接文档（v234 · 2026-11-29 更新）
 
 > **维护规则（v148 起）**：新内容只更新对应章节（§5 未解决/§6 踩坑/§8 方向/§7 字段表），不再按版本堆叠新章节；版本细节以 git log + 记忆文件为准。
 
 > 本文档取代此前所有过时交接。所有结论均基于工具读取的实际代码与日志，非记忆。
-> **当前版本 v231**。稳定回退点：**v222**（TikTok 源引入前）；更早回退 v122。
+> **当前版本 v234**。稳定回退点：**v222**（TikTok 源引入前）；更早回退 v122。
+> **⭐v234 作品/合集翻案（2026-11-29，推翻 v180 判死，接手必读，见 §5.3③★★）**：作品/合集「200 空」真因**不是**算法版本/信任墙，而是 shim 的 `navigator.platform`——我们 `Linux armv8l`→a_bogus 180 被拒，myDV 抓包 `Win32`→168 验签过；**签名 JS 三件套 SHA256 与 myDV APK 完全一致**（不是版本不匹配）。开发机 Node 隔离探针实证同一套 JS 改 platform 即 180↔168。v234 修=DYSigner.sign 加 platform 参数（严格链临时切 Win32）+ DYProfileClient 4 个原生直连接口 + DYWorksCapture 并联原生通道。**待真机验收 v234**：看 `SIGNER sign ... pf=Win32 a_bogus len=168` + `NATIVE post len=` 是否带数据 + 作品/合集是否能全量翻页。
 > 最新验收状态：播放线全收工（v128-v131）；双源/弹幕/倍速/评论全通（v135-v156）；作品翻页=服务端信任墙判死搁置（v175-v182）；⭐⭐**直播出画面已解决（v212 真机确认！）**：v185→v211 十几轮实锤 AVPlayer 这内核对抖音直播 HLS 卡 -16832 追边 stall 永解不出首帧（ffprobe 啃本地 TS 证实流/编码/清单/渲染层全好，唯独 AVPlayer 这内核的 live-edge 逻辑救不了；v210 暴力修法回归已 v211 回退），**v212 换播放内核 AVPlayer→KSPlayer(KSMEPlayer/FFmpeg 软解) 真机出画面**（铁律：只有直播内核能换，VOD/主feed/loading 不动；SPM 依赖 KSPlayer 2.3.4 拉 FFmpegKit 6.1.4，ipa 13.8→26.4MB；`KSOptions.firstPlayerType=KSMEPlayer.self` 锁 FFmpeg；`.bufferFinished`=画面渲染中信号；真机日志 `preparing→readyToPlay→buffering→bufferFinished` 时间稳定 5s 步进）。**⭐v215-v219 直播弹幕完整跑通（2026-11-19，待真机终验 v219）**：**v215 采集通**（sendJoinWhenConnected 等 open 再发 join + DispatchQueue 心跳，真机日志采到 32 条真实聊天 `@昵称:内容`，探针 `live_emoji_probe.js` 验证 `/aweme/v1/web/emoji/list` 返回 214 个 emoji shortcode→图片URL）；**v216-v217 渲染修**（v216 诊断 overlayFrame 高度塌缩到 2-10px，v217 ChatRow 显式高 52px 修塌缩）；**v218 彻底重写 chatOverlay 为 frame 布局**（去掉 UIStackView+autolayout，chatRows 数组+layoutSubviews 定位，消灭 autolayout 塌缩整类问题，一次性排除所有不显示可能——用户要求）；**v219 视频区自适应定位 + 去@ + 表情包图片**：①videoRect=AVMakeRect(aspectRatio:naturalSize, insideRect:ksContainer.bounds)，naturalSize 从 ksCoordinator.playerLayer?.player.naturalSize 取，竖屏居中窄条/横屏满宽自动适配，弹幕(chatOverlay)+标题(LivePlayerCell)按 videoRect 左下角定位（竖屏不再落黑边）②去 @ 符号 ③表情包 `DYLiveEmojiClient` 拉 `/aweme/v1/web/emoji/list`(214 个 shortcode→图片URL，探针 live_emoji_probe.js 验证)+NSCache，ChatRow 解析 content 里 `[捂脸]`→NSTextAttachment 内联图片。⚠️编译错教训（emoji client fetchEmojiList 返回非可选 [String:String] 却用 guard let→改直接赋值+isEmpty 判断，见 swift-push-strict-code-review 记忆）。**CI success，待真机终验 v219**；**app 图标 v195-v203 修复**；启动加载视频过渡 v195。复用文档：`docs/video-switch-playback.md` + `docs/tvos-app-icon-guide.md`。
 > **⭐v223-v231 TikTok 源诊断收官（2026-11-20，详见 §5.7）**：新增第三个视频源「TikTok 国际版」（离屏 WebView 数据泵，入口在设置面板抖音精选后）。**真机 v231 page-shape 实锤 tvOS 私有 WebKit `mse=undefined`（无 MediaSource）→ TikTok 检测后降级渲染（单条视频、2 屏高、无无限 feed）→ 钩子补装前唯一 recommend 已发完 → 截获恒 total=0 → 黑屏**。**页面滚动/预载路线判死**；下一步唯一可行=**plan B：钩子装好后页面上下文代签 fetch recommend**（详见 §5.7⑤）。开发机验证门已全链路跑通（端点/schema/playAddr 绑会话 cookie 全实锤，playAddr 需 cookie 罐→v228 已加私有 `DYWebKitCookieHeader` 收割，真机 `cookie harvest n=28` 实证）。**采集器换 Node v3（`_tools/dy_collector.js`）**——旧 PS 串行版僵尸连接堵死所有新连接（整晚零日志根因）+PS Task 版线程池无 runspace 零落盘。冷启动 loading.mp4 漏音、DYBuild.version 显示滞后 v220 等 cosmetic 待修。
 
@@ -106,7 +107,13 @@
 
 ### 5.3 作者作品与合集内容（❌ 未解决——攻坚全记录，接手必读）
 
-**当前状态一句话（v180 更新）**：资料/作品首屏/合集=WebView 页面上下文请求真机全通；**作者作品翻页=服务端信任墙，参数路线已判死**——v179 真机铁证：`max_cursor=0` → 完整 20 条 + 2.7MB；任何 `max_cursor!=0`（换游标值 / 换 `cursor` 键 / `need_time_list=0` 三变体全试）→ 恒 17 字节 `{"status_code":0}`。与本节 ③★ 的「a_bogus 版本不匹配 → 200 空软拒」同源：**页面 jsvmp 只能对自己构造的首屏 URL 生成服务端认可的签名，我们自拼翻页 URL 即使被包装器重签也过不了验签**。v180 起停止自拼翻页，改走「页面作者页真实渲染 + 页面自己无限滚动」（唯一未验证形态）。
+**当前状态一句话（v234 更新，推翻下方 v180 判死）**：资料/作品首屏/合集=WebView 页面上下文请求真机通；作品/合集翻页「200 空」真因已定位=**签名 shim 的 navigator.platform 错了**（我们 Linux armv8l→a_bogus 180 被拒，myDV 抓包 Win32→168 验签过），**不是**信任墙/算法版本不匹配（签名 JS 与 myDV SHA256 完全一致）。**v234 已修并编译成功，待真机验收**：DYSigner.sign 严格链临时切 platform=Win32 + DYProfileClient 4 个原生直连接口（作品/合集 list/detail/aweme）+ DYWorksCapture 并联原生通道按 cursor 递归翻页，UI 零改动，WebView 泵保留兜底。**若 v234 真机 `SIGNER sign pf=Win32 a_bogus len=168` 且 `NATIVE post len=` 带数据 → 翻案成立**；若 len 仍 180（JSCore 与 Node/V8 行为差异）→ 需在 JSContext 里换用真 QuickJS 或直接在 shim 初始化阶段固定 platform。
+
+<details><summary>v180 旧判死结论（已被 v234 推翻，留档）</summary>
+
+v180 曾判：作品翻页=服务端信任墙参数路线已判死——v179 真机 `max_cursor=0` → 完整 20 条 + 2.7MB；任何 `max_cursor!=0` → 恒 17 字节 `{"status_code":0}`。归因「页面 jsvmp 只能对自己构造的首屏 URL 签名，自拼翻页过不了验签」+「a_bogus 版本不匹配 180 vs 168」。**v234 反编译+哈希+探针证明该归因错**：JS 完全一致，180/168 只由 navigator.platform 一个字段决定，自拼 URL 配 168 签名即可过。
+
+</details>
 
 #### ① 已实装且真机可用的
 - **user/profile/other**（作者资料）：匿名全通。配方=v153 最小头（假 msToken + 最小头 + UIFID_TEMP 罐 + uifid 参数/头 + x-secsdk 签名），真机多次 fans/works 真实数据。**⚠️ v157 教训：给这条链加浏览器一致性头（sec-ch-ua 等）会把它也搞挂——头声称"我是浏览器"但 URLSession 指纹不是 = 自相矛盾触发风控。这条链永远用最小头。**
@@ -129,6 +136,15 @@ KernelSU 临时 root + mitmproxy（CA bind-mount 进 Android16 apex+system cacer
 - **❌ 全都无关（推翻旧方向）**：odin_tt、web_sign_token、浏览器一致性头 sec-ch-ua/sec-fetch——去掉照样 200。③押注的"收 HttpOnly odin_tt"方向**多走了一步，别再走**。
 - **✅ 不用登录**：myDV 拿作品无 sessionid/sessionid_ss，纯匿名态，风控≈刷电脑版流（用户最怕登录风控，此路解之）。
 - **⚠️ 真根因已锁定（2026-11-15 自签探针，接手必读）**：用**我们自己签名器**（`App/Resources/Signer/abogus_dy.js` 链：dy_browser_shim→abogus→sign→abogus_dy→getABogus，Node vm 1:1 复刻 DYSigner.swift）自签 a_bogus 打 aweme/post = **200 空**——开发机 Node 就复现了 tvOS bug，**证明与真机 TLS 指纹无关**。全套 myDV 参数+自签仍 200 空 → 排除参数缺失。**铁证 = 签名长度不对：我们 a_bogus len=180，myDV len=168**。而 myDV 原样 URL + 活 cookie = 200 带 3 条作品（cookie 仍活）。→ **tvOS「200 空」真因 = 我们捆绑的签名器生成的 a_bogus 是错误/版本不匹配算法**（服务端验签不过 → 200 空软拒），与 msToken/odin_tt/参数/TLS **全无关**（本会话前面 msToken 假设是用 myDV 活签名重放误入的歧途，已废弃，别再走）。**修复路线 = 从 myDV APK assets 提取网页端正确的 a_bogus 生成器（168 长度版）替换 abogus_dy.js**，或让 tvOS 改走 myDV 网页端实际用的签名路径。抓包链/探针（`_tmp/mitm/*_probe.js`）/防火墙坑见记忆 `dytv-aweme-post-capture-breakthrough`。
+
+#### ③★★ 2026-11-29 翻案：真因 = navigator.platform（推翻③★的「算法版本不匹配」+ v180「信任墙判死」，接手必读）
+反编译 myDV APK + 哈希对比 + Node 隔离探针三重实证：
+- **签名 JS 三件套与 myDV SHA256 完全一致**：`abogus_dy.js`(5fe60b0e…)/`bdms.js`(2728891a…)/`sign.js`(77a474b4…) 与 `/c/Nbeetok/_apk_work/extracted/assets/` 逐字节相同 → **不是算法版本不匹配**（③★ 的 180 vs 168 归因方向对但根因找错）。
+- **180 vs 168 的唯一变量 = `navigator.platform`**：本地 `dy_browser_shim.js` 被改成 `Linux armv8l`（myDV 原 dex shim 是 `Win32`）。开发机探针 `_tmp/mitm/verify_platform_probe.js` + `verify_dynamic_platform.js`：同一套 JS、同一 query，platform=`Linux armv8l`→180，`Win32`→168（=myDV 真机抓包值），且 **initABogus() 后动态改 platform 即可切换 180↔168**（无需重建 JSContext）。
+- **myDV 原生取数全链路（源码级，anon 不登录）**：作品=`u11.k0()`(u11.java:3624-3734，参数 3682-3696，翻页游标取响应 `cursor` 字段非 max_cursor，need_time_list 首页1/翻页0)；合集列表=`series/list`(u11.h0:3334，字段 **mix_infos/next_cursor**，非文档旧写的 series_infos)；合集详情=`series/detail`(u11.U:1988)；合集内容=`series/aweme`(u11.T:1897，series_id==mix_id 同一 id 空间，referer=/collection/{id})。**`mix/aweme`/`mix/detail` 源码从未调用**（我们之前调它们是死路）。`series/*` 只走 a_bogus+D0 公共参数，无 x-secsdk。
+- **真 msToken**：`u11.E()` mssdk.bytedance.com/web/r/token（strData 9.5KB 常量，DYMsSdk.swift 已照抄），但③★ 已证非命门，保留备查。
+- **v234 修复**：①`DYSigner.sign()` 加 `platform:String?=nil` 参数（严格链传 `DYSigner.strictPlatform="Win32"`，签完还原 Linux armv8l，其余链不动——feed/弹幕/评论/直播的 180 已验证可用不能碰）+ 每条签名打 `a_bogus len` 日志供真机验；②`DYProfileClient` 新增 4 个原生接口 `fetchWorksNative/fetchSeriesListNative/fetchSeriesDetailNative/fetchSeriesAwemeNative`（参数 1:1 照抄 u11，platform=Win32）；③`DYWorksCapture.fetch()/fetchMix()` 并联原生直连→喂现有 `handleWorks/handleMix`（UI 零改动，按 id 去重双通道不重复），按响应 cursor 递归翻页（20 页+1s 节流），WebView 泵保留兜底。
+- **v234 CI success**（sha=d77d86c，run=46268349111，ipa 27MB sha=25fd90582dee59f8），**待真机验收**。关键日志：`SIGNER sign path=/aweme/v1/web/aweme/post/ pf=Win32 a_bogus len=168` + `NATIVE post cursor=0 http=200 len=xxxxx`（非 17） + `CAP works accumulated +N → M` 持续增长 + 合集 `NATIVE series/aweme len=` 带数据。**风险**：真机 JSCore 下 platform=Win32 是否也产 168 未验证（探针是 Node/V8）——若 len 仍 180，改用 JSContext 初始化阶段固定 platform 或真 QuickJS。
 
 #### ④ 排错过程时间线（每步都是实测，接手者别重复）
 1. v147：web aweme/post → 403 `ArgusSecurityPlugin Uifid Not Found`（当时只知道缺 UIFID）。

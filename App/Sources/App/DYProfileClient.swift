@@ -406,8 +406,20 @@ final class DYProfileClient {
 
     /// 原生直连作品列表（aweme/post）。onDone 回传裸 JSON 字符串（空=被拒/失败）。
     /// count 由调用方传（myDV 同款），翻页游标 max_cursor 用响应 cursor 字段，need_time_list 首页1/翻页0。
+    /// v235：v234 真机实锤 http=403 "Uifid Not Found"——aweme/post 走 G0 完整链要求 uifid 身份，
+    /// 但现 UI 直走 DYWorksCapture、profile(for:) 无人调用 → cookie 罐恒空。
+    /// 修=前置 ensureUIFID（tab/feed seed 下发 UIFID_TEMP），403 时 1.5s 后重试一次
+    /// （ensureUIFID inflight 分支立即放行的边缘：seed 未落罐先吃一发 403）。
     func fetchWorksNative(secUid: String, maxCursor: Int64, count: Int = 50,
                           onDone: @escaping (String) -> Void) {
+        ensureUIFID { [weak self] in
+            guard let self else { onDone(""); return }
+            self.fireWorksGET(secUid: secUid, maxCursor: maxCursor, count: count, retry: true, onDone: onDone)
+        }
+    }
+
+    private func fireWorksGET(secUid: String, maxCursor: Int64, count: Int, retry: Bool,
+                              onDone: @escaping (String) -> Void) {
         var params: [(String, String)] = Self.webCommon + [
             ("sec_user_id", secUid), ("count", String(count)), ("max_cursor", String(maxCursor)),
             ("locate_item_id", ""), ("locate_query", "false"), ("show_live_replay_strategy", "1"),
@@ -425,6 +437,13 @@ final class DYProfileClient {
             let http = (resp as? HTTPURLResponse)?.statusCode ?? -1
             let body = data.flatMap { String(data: $0, encoding: .utf8) } ?? ""
             DYLog.shared.event("NATIVE post cursor=\(maxCursor) http=\(http) len=\(body.count) body=\(String(body.prefix(60)))")
+            if http == 403, retry, body.contains("Uifid") {
+                DYLog.shared.event("NATIVE post 403 uifid-miss → retry after seed (1.5s)")
+                DispatchQueue.global().asyncAfter(deadline: .now() + 1.5) {
+                    self.fireWorksGET(secUid: secUid, maxCursor: maxCursor, count: count, retry: false, onDone: onDone)
+                }
+                return
+            }
             onDone(body)
         }
     }
