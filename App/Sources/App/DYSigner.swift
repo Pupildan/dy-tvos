@@ -111,7 +111,11 @@ final class DYSigner {
     /// myDV 移动端是 4 参签名：getABogus(query, data, path, ua)（j.java:68 逐字符核对）。
     /// 第 4 参 ua 必须与实际请求 UA 一致（a_bogus 算法绑定 UA）——移动端传 p0() 安卓 UA。
     /// 返回签名，或 nil（未就绪/签名失败）。串行队列内执行。
-    func sign(query: String, data: String, path: String, ua: String) -> SignResult? {
+    /// - parameter platform: 签名时临时覆盖 navigator.platform（作品/合集链传 "Win32" 产出
+    ///   168 长度 a_bogus —— myDV 真机抓包值，服务端严格链只认这个；其余链传 nil 保持 shim 默认
+    ///   "Linux armv8l"（feed/弹幕/评论/直播的 180 签名已验证可用，不动）。
+    ///   v234 开发机隔离探针实证：initABogus() 后改 navigator.platform 即可切换 180↔168。
+    func sign(query: String, data: String, path: String, ua: String, platform: String? = nil) -> SignResult? {
         // JSContext 非线程安全：经队列同步执行
         var result: SignResult?
         queue.sync {
@@ -122,10 +126,18 @@ final class DYSigner {
             // 关键一致性：把 JS 环境的 navigator.userAgent 同步成这次请求的 UA，
             // 保证 a_bogus 算法读到的环境 UA 与第 4 参 ua 与实际 HTTP 请求 UA 三者一致。
             ctx.evaluateScript("if (typeof navigator !== 'undefined') { navigator.userAgent = \(jsString(ua)); }")
+            // v234：作品/合集严格链临时把 platform 切成 Win32（签完立刻还原），
+            // 使 a_bogus 从 180（Linux armv8l）变 168（myDV 抓包值），过服务端验签。
+            let restorePlatform = platform != nil
+            if let platform {
+                ctx.evaluateScript("if (typeof navigator !== 'undefined') { navigator.platform = \(jsString(platform)); }")
+            }
             guard let out = fn.call(withArguments: [query, data, path, ua])?.toString() else {
+                if restorePlatform { ctx.evaluateScript("if (typeof navigator !== 'undefined') { navigator.platform = 'Linux armv8l'; }") }
                 result = nil
                 return
             }
+            if restorePlatform { ctx.evaluateScript("if (typeof navigator !== 'undefined') { navigator.platform = 'Linux armv8l'; }") }
             // 返回 JSON 字符串 {"ok":true,"value":"...","headers":{...}} 或 {"ok":false,"error":"..."}
             guard let d = out.data(using: .utf8),
                   let obj = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any],
@@ -135,6 +147,8 @@ final class DYSigner {
                 result = nil
                 return
             }
+            // v234 长度日志：真机据此确认严格链是否产出 168（期望 168=验签过 / 180=仍被软拒）。
+            DYLog.shared.log("SIGNER sign path=\(path) pf=\(platform ?? "default") a_bogus len=\(value.count)")
             var headers: [String: String] = [:]
             if let hs = obj["headers"] as? [String: Any] {
                 for (k, v) in hs { if let s = v as? String { headers[k] = s } }
@@ -143,6 +157,9 @@ final class DYSigner {
         }
         return result
     }
+
+    /// v234 作品/合集严格链签名环境：platform=Win32（myDV 真机抓包 168 长度 a_bogus）。
+    static let strictPlatform = "Win32"
 
     /// 把 Swift 字符串安全转成 JS 字符串字面量（含引号），防转义/注入。
     private func jsString(_ s: String) -> String {

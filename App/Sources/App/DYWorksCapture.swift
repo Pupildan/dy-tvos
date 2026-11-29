@@ -167,6 +167,9 @@ final class DYWorksCapture: NSObject {
                 }
             }
             self.ensureSession(secUid: secUid)
+            // v234 原生直连主通道（platform=Win32 → a_bogus 168，myDV 同款签名，匿名全量）：
+            // 与 WebView 泵并联，谁先出数据用谁；handleWorks 按 id 去重，双通道不会重复。
+            self.fetchNativeWorksPage(secUid: secUid, cursor: 0)
             // 资料每次刷新（屏实例新，user 空），但 3s 内同作者只排一次队（双 fire 去重）
             let now = Date()
             guard now.timeIntervalSince(self.lastAuthorQueueAt) > 3 else { return }
@@ -181,6 +184,35 @@ final class DYWorksCapture: NSObject {
         }
     }
 
+    /// v234 原生直连拉一页作品：成功喂 handleWorks（复用裸 JSON 解析/去重/delegate），
+    /// 空响应不再判死，按 myDV 游标语义继续（cursor=0 首页 need_time_list=1）。
+    private func fetchNativeWorksPage(secUid: String, cursor: Int64) {
+        DYProfileClient.shared.fetchWorksNative(secUid: secUid, maxCursor: cursor) { [weak self] body in
+            guard let self, !body.isEmpty else { return }
+            DispatchQueue.main.async {
+                // 原生直连带 allowPaging=false：翻页由本方法按 lastMaxCursor 递归驱动，
+                // 不走 WebView 的"翻页墙→页面滚动"判死逻辑。
+                self.handleWorks(body, allowPaging: false)
+                if self.capturedHasMore, let next = self.nativeNextCursor(), next > cursor {
+                    // 节流 1s，避免连发触发限流；最多 20 页保护。
+                    if self.postPagesFetched < 20 {
+                        self.postPagesFetched += 1
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
+                            self?.fetchNativeWorksPage(secUid: secUid, cursor: next)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /// 取 handleWorks 刚更新的游标（响应 cursor 优先，退化用 max_cursor/altCursor）。
+    private func nativeNextCursor() -> Int64? {
+        if lastMaxCursor > 0 { return Int64(lastMaxCursor) }
+        if altCursor > 0 { return Int64(altCursor) }
+        return nil
+    }
+
     /// 合集内容：页面上下文 fetch mix/aweme（§5.3⑤A 路线，v172 真机验证成立）。
     /// v175 权威化（myDV 反编译实锤）：手机端 proto 解析器 s13 **从不填 MixInfo**（恒 null），
     /// f14/f6 无权威依据且真机合集错位 → mixId 为空时先打 aweme/detail（myDV u11:3992 同款端点）
@@ -191,13 +223,43 @@ final class DYWorksCapture: NSObject {
             self.lastActivityAt = Date()
             self.ensureSession()
             if !mixId.isEmpty {
-                // u11.o: mix/aweme → https://www.douyin.com/collection/
+                // v234 原生直连主通道（series/aweme，platform=Win32 → a_bogus 168，myDV 同款）：
+                // 与 WebView 泵并联，body 喂 handleMix 复用解析/delegate。
+                self.fetchNativeMixPage(seriesId: mixId, cursor: 0)
+                // u11.o: mix/aweme → https://www.douyin.com/collection/（WebView 泵兜底）
                 self.pendingQueue.append("_push:/collection/\(mixId)")
                 self.pendingQueue.append(Self.mixFetchURL(mixId: mixId))
             } else if !awemeId.isEmpty {
                 // u11.o: aweme/detail → https://www.douyin.com/video/
                 self.pendingQueue.append("_push:/video/\(awemeId)")
                 self.pendingQueue.append(Self.detailFetchURL(awemeId: awemeId))
+            }
+        }
+    }
+
+    /// v234 原生直连拉一页合集内容：series/aweme，成功喂 handleMix（复用解析/delegate）。
+    /// 合集翻页游标同样取响应 cursor/next_cursor，递归驱动（最多 20 页 + 1s 节流）。
+    private func fetchNativeMixPage(seriesId: String, cursor: Int64) {
+        DYProfileClient.shared.fetchSeriesAwemeNative(seriesId: seriesId, cursor: cursor) { [weak self] body in
+            guard let self, !body.isEmpty else { return }
+            DispatchQueue.main.async {
+                self.handleMix(body)
+                // 从裸 JSON 取翻页游标（series/aweme 用 cursor/next_cursor）
+                var next: Int64 = 0
+                if let d = body.data(using: .utf8),
+                   let obj = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any] {
+                    let c = (obj["cursor"] as? NSNumber)?.int64Value
+                        ?? (obj["next_cursor"] as? NSNumber)?.int64Value ?? 0
+                    next = c
+                    let more = (obj["has_more"] as? NSNumber)?.boolValue ?? false
+                    if !more { next = 0 }
+                }
+                if next > cursor, self.postPagesFetched < 20 {
+                    self.postPagesFetched += 1
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
+                        self?.fetchNativeMixPage(seriesId: seriesId, cursor: next)
+                    }
+                }
             }
         }
     }

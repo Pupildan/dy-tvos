@@ -361,10 +361,11 @@ final class DYProfileClient {
     // MARK: - 签名 GET（a_bogus → uifid → timestamp → x-secsdk-web-signature，照抄 u11 G0/i()）
 
     private func signedGET(_ path: String, params: [(String, String)], referer: String,
+                           platform: String? = nil,
                            onDone: @escaping (Data?, URLResponse?) -> Void) {
         let ts = String(Int(Date().timeIntervalSince1970))
         let base = params.map { "\($0.0)=\($0.1)" }.joined(separator: "&") + "&timestamp=" + ts
-        guard let sr = DYSigner.shared.sign(query: base, data: "", path: path, ua: DYProfileClient.webUA) else {
+        guard let sr = DYSigner.shared.sign(query: base, data: "", path: path, ua: DYProfileClient.webUA, platform: platform) else {
             DYLog.shared.log("PROFILE sign fail"); onDone(nil, nil); return
         }
         var list = params
@@ -396,5 +397,94 @@ final class DYProfileClient {
     static func randomMsToken() -> String {
         let chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
         return String((0..<126).map { _ in chars.randomElement()! }) + "=="
+    }
+
+    // MARK: - v234 原生直连（作品/合集；platform=Win32 产出 168 长度 a_bogus 过严格验签）
+    // 依据：源码 u11.k0(作品)/h0(合集列表)/U(合集详情)/T(合集内容)，参数 1:1 对齐；
+    // 唯一修复点 = 签名 platform 从 Linux armv8l(180) 切到 Win32(168)（myDV 真机抓包值）。
+    // 走同一 signedGET 管道（含 uifid/x-secsdk），仅传 platform 参数；body 交 DYWorksCapture 复用解析。
+
+    /// 原生直连作品列表（aweme/post）。onDone 回传裸 JSON 字符串（空=被拒/失败）。
+    /// count 由调用方传（myDV 同款），翻页游标 max_cursor 用响应 cursor 字段，need_time_list 首页1/翻页0。
+    func fetchWorksNative(secUid: String, maxCursor: Int64, count: Int = 50,
+                          onDone: @escaping (String) -> Void) {
+        var params: [(String, String)] = Self.webCommon + [
+            ("sec_user_id", secUid), ("count", String(count)), ("max_cursor", String(maxCursor)),
+            ("locate_item_id", ""), ("locate_query", "false"), ("show_live_replay_strategy", "1"),
+            ("need_time_list", maxCursor == 0 ? "1" : "0"), ("time_list_query", "0"),
+            ("whale_cut_token", ""), ("cut_version", "1"), ("publish_video_strategy_type", "2"),
+            ("from_user_page", "1"), ("version_code", "290100"), ("version_name", "29.1.0"),
+            ("msToken", self.msToken()),
+            ("screen_width", "2560"), ("screen_height", "1440"), ("cpu_core_num", "24"), ("device_memory", "8"),
+        ]
+        params.append(contentsOf: self.d0Extras())
+        signedGET("/aweme/v1/web/aweme/post/", params: params,
+                  referer: "https://www.douyin.com/user/" + secUid,
+                  platform: DYSigner.strictPlatform) { data, resp in
+            self.absorb(resp)
+            let http = (resp as? HTTPURLResponse)?.statusCode ?? -1
+            let body = data.flatMap { String(data: $0, encoding: .utf8) } ?? ""
+            DYLog.shared.event("NATIVE post cursor=\(maxCursor) http=\(http) len=\(body.count) body=\(String(body.prefix(60)))")
+            onDone(body)
+        }
+    }
+
+    /// 原生直连作者合集列表（series/list，u11.h0）。返回字段 mix_infos/next_cursor。
+    func fetchSeriesListNative(secUid: String, cursor: Int64 = 0, onDone: @escaping (String) -> Void) {
+        var params: [(String, String)] = Self.webCommon + [
+            ("sec_user_id", secUid), ("count", "12"), ("cursor", String(cursor)),
+            ("req_from", "channel_pc_web"), ("read_new_mix", "true"),
+            ("msToken", self.msToken()),
+            ("screen_width", "2560"), ("screen_height", "1440"), ("cpu_core_num", "24"), ("device_memory", "8"),
+        ]
+        params.append(contentsOf: self.d0Extras())
+        signedGET("/aweme/v1/web/series/list/", params: params,
+                  referer: "https://www.douyin.com/user/" + secUid,
+                  platform: DYSigner.strictPlatform) { data, resp in
+            self.absorb(resp)
+            let http = (resp as? HTTPURLResponse)?.statusCode ?? -1
+            let body = data.flatMap { String(data: $0, encoding: .utf8) } ?? ""
+            DYLog.shared.event("NATIVE series/list http=\(http) len=\(body.count) body=\(String(body.prefix(60)))")
+            onDone(body)
+        }
+    }
+
+    /// 原生直连合集详情（series/detail，u11.U）拿 mix 名/集数。
+    func fetchSeriesDetailNative(seriesId: String, onDone: @escaping (String) -> Void) {
+        var params: [(String, String)] = Self.webCommon + [
+            ("series_id", seriesId), ("req_from", "channel_pc_web"),
+            ("msToken", self.msToken()),
+            ("screen_width", "2560"), ("screen_height", "1440"), ("cpu_core_num", "24"), ("device_memory", "8"),
+        ]
+        params.append(contentsOf: self.d0Extras())
+        signedGET("/aweme/v1/web/series/detail/", params: params,
+                  referer: "https://www.douyin.com/collection/" + seriesId,
+                  platform: DYSigner.strictPlatform) { data, resp in
+            self.absorb(resp)
+            let http = (resp as? HTTPURLResponse)?.statusCode ?? -1
+            let body = data.flatMap { String(data: $0, encoding: .utf8) } ?? ""
+            DYLog.shared.event("NATIVE series/detail http=\(http) len=\(body.count) body=\(String(body.prefix(60)))")
+            onDone(body)
+        }
+    }
+
+    /// 原生直连合集内容（series/aweme，u11.T）。series_id == mix_id（同一 id 空间）。
+    func fetchSeriesAwemeNative(seriesId: String, cursor: Int64, onDone: @escaping (String) -> Void) {
+        var params: [(String, String)] = Self.webCommon + [
+            ("series_id", seriesId), ("pull_type", "2"), ("source", "playlet_homepage_hot"),
+            ("count", "20"), ("cursor", String(cursor)),
+            ("msToken", self.msToken()),
+            ("screen_width", "2560"), ("screen_height", "1440"), ("cpu_core_num", "24"), ("device_memory", "8"),
+        ]
+        params.append(contentsOf: self.d0Extras())
+        signedGET("/aweme/v1/web/series/aweme/", params: params,
+                  referer: "https://www.douyin.com/collection/" + seriesId,
+                  platform: DYSigner.strictPlatform) { data, resp in
+            self.absorb(resp)
+            let http = (resp as? HTTPURLResponse)?.statusCode ?? -1
+            let body = data.flatMap { String(data: $0, encoding: .utf8) } ?? ""
+            DYLog.shared.event("NATIVE series/aweme cursor=\(cursor) http=\(http) len=\(body.count) body=\(String(body.prefix(60)))")
+            onDone(body)
+        }
     }
 }
