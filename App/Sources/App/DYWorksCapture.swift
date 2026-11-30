@@ -75,6 +75,11 @@ final class DYWorksCapture: NSObject {
     private var lastAuthorQueueAt = Date.distantPast
     /// v175 aweme/detail 拿到的权威合集名（mix/aweme 响应里 mixName 常空）
     private var pendingMixName = ""
+    /// v237 打开合集屏时的视频 id（aweme/detail 权威解析真 mix_id 用——移动端 f14/f6 的
+    /// 部分 16 位 mix_id 被 series/aweme 拒「参数不合法」，真机实锤）
+    private var pendingMixAwemeId = ""
+    /// v237 防 resolve 死循环：每个合集只走一次 aweme/detail 解析
+    private var nativeMixResolveTried = false
     /// v176 反编译实锤：myDV u11.F0 按端点设 referer（post → https://www.douyin.com/user/）。
     /// 页面上下文 fetch 不能自定义 Referer 头（forbidden header）→ 用 history.replaceState 切 document URL，
     /// 零加载让浏览器自动带上正确 Referer。首屏翻页被软拒（len=17 空列表）就是 referer 不匹配。
@@ -187,6 +192,18 @@ final class DYWorksCapture: NSObject {
     /// v234 原生直连拉一页作品：成功喂 handleWorks（复用裸 JSON 解析/去重/delegate），
     /// 空响应不再判死，按 myDV 游标语义继续（cursor=0 首页 need_time_list=1）。
     private func fetchNativeWorksPage(secUid: String, cursor: Int64) {
+        // v237 方向A cookie 收割（仅首页一发）：离屏 WebView 会话（过了 jsvmp 挑战）的全量
+        // cookie 含 HttpOnly msToken/odin_tt/s_v_web_id——v236 真机实锤 uifid 关已过
+        // （403 消失、seed uifid=yes）但 aweme/post 仍 200 len=0 = 缺浏览器 cookie 上下文
+        // （罐里只有 ttwid+UIFID_TEMP，页面泵有全套所以能拿到 post 数据）。
+        // 异步灌罐：ensureUIFID seed ~2s 足够落罐，fireWorksGET 读到的是收割后的罐。
+        // ⚠️ DYWebKitCookieHeader 内部信号量等 getAllCookies（最长 3s），本方法在主线程跑，
+        // 必须放后台队列调（shim 注释同款要求），否则卡 UI。
+        if cursor == 0 {
+            DispatchQueue.global().async {
+                DYProfileClient.shared.absorbWebKitHeader(DYWebKitCookieHeader())
+            }
+        }
         DYProfileClient.shared.fetchWorksNative(secUid: secUid, maxCursor: cursor) { [weak self] body in
             guard let self, !body.isEmpty else { return }
             DispatchQueue.main.async {
@@ -221,6 +238,9 @@ final class DYWorksCapture: NSObject {
         DispatchQueue.main.async { [weak self] in
             guard let self else { return }
             self.lastActivityAt = Date()
+            // v237 记下视频 id：mix_id 被 series/aweme 拒时用它走 aweme/detail 权威解析
+            self.pendingMixAwemeId = awemeId
+            self.nativeMixResolveTried = false
             self.ensureSession()
             if !mixId.isEmpty {
                 // v234 原生直连主通道（series/aweme，platform=Win32 → a_bogus 168，myDV 同款）：
@@ -246,13 +266,33 @@ final class DYWorksCapture: NSObject {
                 self.handleMix(body)
                 // 从裸 JSON 取翻页游标（series/aweme 用 cursor/next_cursor）
                 var next: Int64 = 0
+                var listEmpty = false
                 if let d = body.data(using: .utf8),
                    let obj = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any] {
+                    let list = obj["aweme_list"] as? [[String: Any]]
+                    listEmpty = (list?.isEmpty ?? true)
                     let c = (obj["cursor"] as? NSNumber)?.int64Value
                         ?? (obj["next_cursor"] as? NSNumber)?.int64Value ?? 0
                     next = c
                     let more = (obj["has_more"] as? NSNumber)?.boolValue ?? false
                     if !more { next = 0 }
+                }
+                // v237 移动端 f14/f6 的部分 mix_id 是老式 16 位 ID（真机实锤 series/aweme 200
+                // len=159 {"aweme_list":null,"fail_reason":"参数不合法"}）→ 原生链空手而归，
+                // 只剩慢速 WebView 泵（mix/aweme 同样拒=合集加载不出/极慢的根因）。
+                // 修：用手里 19 位视频 id 走原生 aweme/detail（u11:3992）权威解析真 mix_id 重打。
+                if listEmpty, cursor == 0,
+                   !self.nativeMixResolveTried, !self.pendingMixAwemeId.isEmpty {
+                    self.nativeMixResolveTried = true
+                    let aid = self.pendingMixAwemeId
+                    DYLog.shared.event("MIX series 拒(id=\(seriesId)) → aweme/detail 权威解析 aweme=\(aid)")
+                    DYProfileClient.shared.fetchAwemeDetailNative(awemeId: aid) { dbody in
+                        guard !dbody.isEmpty else { return }
+                        DispatchQueue.main.async {
+                            self.resolveMixIdAndRetry(from: dbody, badSeriesId: seriesId)
+                        }
+                    }
+                    return
                 }
                 if next > cursor, self.postPagesFetched < 20 {
                     self.postPagesFetched += 1
@@ -262,6 +302,29 @@ final class DYWorksCapture: NSObject {
                 }
             }
         }
+    }
+
+    /// v237 aweme/detail 响应 → aweme_detail.mix_info.mix_id（u11 手机端 s13 恒不填 MixInfo，
+    /// f14/f6 无权威依据——v175 反编译结论）→ 用权威 id 重打 series/aweme。
+    private func resolveMixIdAndRetry(from body: String, badSeriesId: String) {
+        guard let d = body.data(using: .utf8),
+              let obj = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any] else { return }
+        let detail = obj["aweme_detail"] as? [String: Any] ?? obj
+        guard let mi = detail["mix_info"] as? [String: Any] else {
+            DYLog.shared.event("MIX detail 无 mix_info（该视频可能无合集），不再重试")
+            return
+        }
+        var mid = ""
+        if let s = mi["mix_id"] as? String { mid = s }
+        else if let n = mi["mix_id"] as? NSNumber { mid = n.stringValue }
+        let name = mi["mix_name"] as? String ?? ""
+        guard !mid.isEmpty, mid != badSeriesId else {
+            DYLog.shared.event("MIX detail mixId=\(mid) 与坏 id 相同/为空，放弃重打")
+            return
+        }
+        DYLog.shared.event("MIX 权威 mixId=\(mid) name=\(name) → 重打 series/aweme")
+        if !name.isEmpty { pendingMixName = name }
+        fetchNativeMixPage(seriesId: mid, cursor: 0)
     }
 
     // MARK: - 请求 URL（页面上下文 fetch，页面包装自动补 webCommon/msToken/a_bogus）

@@ -219,6 +219,33 @@ final class DYProfileClient {
         }
     }
 
+    /// v237 方向A cookie 收割：DYWebKitCookieHeader() 的 "k=v; k=v" 串逐键入罐。
+    /// 收割含 HttpOnly（document.cookie 永远不可见的 msToken/odin_tt/s_v_web_id/__ac_signature 等）。
+    /// v236 真机实锤：uifid 身份关已过（403 "Uifid Not Found" 彻底消失、seed uifid=yes），
+    /// 但 aweme/post 仍 200 len=0 = **缺完整浏览器 cookie 上下文**（罐里只有 ttwid+UIFID_TEMP，
+    /// 页面泵却有全套所以能拿到 post 数据）。修=把离屏 WebView 会话（过了 jsvmp 挑战）的
+    /// 全量 cookie 灌进罐，原生请求与页面同源。
+    func absorbWebKitHeader(_ header: String?) {
+        guard let header, !header.isEmpty else {
+            DYLog.shared.log("PROFILE harvest empty (WebView 罐无 cookie)")
+            return
+        }
+        queue.async { [weak self] in
+            guard let self else { return }
+            var n = 0
+            for pair in header.components(separatedBy: "; ") {
+                let kv = pair.components(separatedBy: "=")
+                guard kv.count >= 2 else { continue }
+                let k = kv[0]
+                let v = kv.dropFirst().joined(separator: "=")
+                guard !k.isEmpty, !v.isEmpty else { continue }
+                self.jar[k] = v
+                n += 1
+            }
+            DYLog.shared.log("PROFILE harvest ok n=\(n) jar=[\(self.jar.keys.sorted().joined(separator: ","))]")
+        }
+    }
+
     // MARK: - 首页引导（照抄 myDV u11.z()：首页 GET 5 跳手动跟随重定向吸 Set-Cookie + y() 解析 HTML）
 
     /// myDV z() 原样：GET www.douyin.com/?recommend=1，每跳吸收 Set-Cookie；3xx→带罐跳 Location（≤5 跳）；
@@ -434,7 +461,9 @@ final class DYProfileClient {
             ("need_time_list", maxCursor == 0 ? "1" : "0"), ("time_list_query", "0"),
             ("whale_cut_token", ""), ("cut_version", "1"), ("publish_video_strategy_type", "2"),
             ("from_user_page", "1"), ("version_code", "290100"), ("version_name", "29.1.0"),
-            ("msToken", self.msToken()),
+            // v237 msToken 参数与 cookie 同源（真实浏览器 cookie+param 同值；随机假 token 与
+            // 收割的真 cookie 并存=自相矛盾指纹，v158 同款教训）。
+            ("msToken", jar["msToken"] ?? Self.randomMsToken()),
             ("screen_width", "2560"), ("screen_height", "1440"), ("cpu_core_num", "24"), ("device_memory", "8"),
         ]
         params.append(contentsOf: self.d0Extras())
@@ -511,6 +540,29 @@ final class DYProfileClient {
             let http = (resp as? HTTPURLResponse)?.statusCode ?? -1
             let body = data.flatMap { String(data: $0, encoding: .utf8) } ?? ""
             DYLog.shared.event("NATIVE series/aweme cursor=\(cursor) http=\(http) len=\(body.count) body=\(String(body.prefix(60)))")
+            onDone(body)
+        }
+    }
+
+    /// v237 原生直连 aweme/detail（myDV u11:3992 同款，platform=Win32）。
+    /// 动机（v236 真机实锤）：移动端 f14/f6 提的部分 mix_id 是老式 16 位 ID，
+    /// series/aweme 200 len=159 {"aweme_list":null,"fail_reason":"参数不合法"} 直接拒——
+    /// 原生链空手而归只剩慢速 WebView 泵（mix/aweme 同样拒=合集加载不出/极慢）。
+    /// 修=按手里 19 位视频 id 权威解析 aweme_detail.mix_info.mix_id，再重打 series/aweme。
+    func fetchAwemeDetailNative(awemeId: String, onDone: @escaping (String) -> Void) {
+        var params: [(String, String)] = Self.webCommon + [
+            ("aweme_id", awemeId), ("request_source", "600"), ("origin_type", "quick_player"),
+            ("msToken", jar["msToken"] ?? Self.randomMsToken()),
+            ("screen_width", "2560"), ("screen_height", "1440"), ("cpu_core_num", "24"), ("device_memory", "8"),
+        ]
+        params.append(contentsOf: self.d0Extras())
+        signedGET("/aweme/v1/web/aweme/detail/", params: params,
+                  referer: "https://www.douyin.com/video/" + awemeId,
+                  platform: DYSigner.strictPlatform) { data, resp in
+            self.absorb(resp)
+            let http = (resp as? HTTPURLResponse)?.statusCode ?? -1
+            let body = data.flatMap { String(data: $0, encoding: .utf8) } ?? ""
+            DYLog.shared.event("NATIVE detail aweme=\(awemeId) http=\(http) len=\(body.count) body=\(String(body.prefix(60)))")
             onDone(body)
         }
     }

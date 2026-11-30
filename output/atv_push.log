@@ -32993,3 +32993,944 @@
 23:15:57  [23:15:57] DMSYNC t=628s due=0 marked=622 items=628 stall=14
 23:16:01  [23:16:01] DMSYNC t=632s due=0 marked=625 items=628 stall=6
 23:16:05  [23:16:05] DMSYNC t=636s due=0 marked=628 items=628 stall=8
+23:27:24  [23:27:24] ENGINE prev -> index=51
+23:27:24  [23:27:24] MGR evict idx=54
+23:27:24  [23:27:24] MGR url idx=49 src=static-stale-no-redirect age=1859s
+23:27:24  [23:27:24] MGR acquire idx=49 total=5
+23:27:24  [23:27:24] FEEDCOLL scrollTo idx=51 y=55080.0 items=60
+23:27:24  [23:27:24] FEEDCOLL swipe down -> switch
+23:27:24  [23:27:24] FEEDCOLL scrollTo idx=51 y=55080.0 items=60
+23:27:24  [23:27:24] FEEDCOLL swipe down -> switch
+23:27:25  [23:27:25] SETTINGS panel open (menu #1)
+23:27:25  [23:27:25] SETTINGS panel exit-app (menu #2)
+23:36:25  [23:36:25] DYTV v236 launched
+23:36:25  [23:36:25] SIGNER init start
+23:36:25  [23:36:25] LOGSRV ready on port 8765
+23:36:25  [23:36:25] LOGSRV advertising as DYTV-160
+23:36:25  [23:36:25] SIGNER load shim ok
+23:36:25  [23:36:25] SIGNER load abogus ok
+23:36:25  [23:36:25] SIGNER load sign ok
+23:36:25  [23:36:25] SIGNER load abogus_dy ok
+23:36:25  [23:36:25] SIGNER extras sign=true dy=true
+23:36:25  [23:36:25] SIGNER bdms=yes
+23:36:25  [23:36:25] SIGNER initABogus=true
+23:36:25  [23:36:25] SIGNER fns=AB (期望 AB)
+23:36:25  [23:36:25] SIGNER smoke={"ok":true,"value":"Ev8ZBfwDmEfNgDWf55/LfY3qVW33YsAD0SVkMDhezVfPFg39HMTw9exEuQivUameFT/nIeWjy4hbO3xprQAj836UHWwEUdQ2mgukKl5Q5xSSs1feeLbQrsJx
+23:36:25  [23:36:25] SIGNER READY a_bogus len=180
+23:36:25  [23:36:25] FEEDCOLL viewDidLoad
+23:36:25  [23:36:25] LAUNCH loading video play (muted loop)
+23:36:25  [23:36:25] ROOT auto-start v236
+23:36:25  [23:36:25] FEED native pipeline armed (source=web)
+23:36:25  [23:36:25] SIGNER sign path=/aweme/v1/web/tab/feed/ pf=default a_bogus len=180
+23:36:25  [23:36:25] FEED web GET refresh_index=1 cold=1 bogus_len=180 ttwid=127
+23:36:26  [23:36:25] LOGSRV Bonjour published: DYTV-160
+23:36:40  [23:36:40] ROOT launch video TIMEOUT dismiss (15s, first frame never ready)
+23:36:41  [23:36:40] FEED web http err: The request timed out.
+23:36:44  [23:36:43] SETTINGS panel open (menu #1)
+23:36:45  [23:36:45] FEED source switch web -> mobile
+23:36:45  [23:36:45] FEEDPOOL pauseAll (live open)
+23:36:45  [23:36:45] ENGINE reset (source switch)
+23:36:45  [23:36:45] SIGNER sign path=/aweme/v2/feed/ pf=default a_bogus len=180
+23:36:45  [23:36:45] FEED mobile GET refresh_index=1 cold=1 count=10 bogus_len=180 seen=0
+23:36:48  [23:36:48] FEED proto root fields=1,2,3,4,5,7,8,9,10,14,17,18,21,23,24 awemes=6 (refresh_index=1)
+23:36:48  [23:36:48] FEED video-dump a[0] f1[bytes=347] f2[bytes=1042] f3[varint=1024] f4[varint=576] f5[bytes=8] f6[bytes=972] f7[bytes=4] f8[bytes=1507] f9[varint=1] f10[bytes=347] f11[bytes=2625] f13[varint=18234] f14[bytes=1507] f15[varint=1] f16[bytes=348] f17[varint=0] f18[bytes=347] f21[varint=1796139425] f24[varint=0] f25[bytes=1810] f26[bytes=0] f30[bytes=3211] f33[varint=1] f34[bytes=0] f44[bytes=3]
+23:36:48  [23:36:48] FEED aweme-dump a[0] f1[bytes=19] f2[bytes=95] f3[varint=1793509359] f4[bytes=4638] f5[bytes=4793] f6[bytes=438] f7[bytes=14158] f8[bytes=472] f9[varint=0] f10[bytes=57] f11[bytes=63] f13[varint=12] f14[bytes=43,bytes=56,bytes=67] f17[varint=0] f18[bytes=489] f19[bytes=894] f21[bytes=0] f25[varint=0] f27[varint=0] f29[varint=18234] f30[varint=0] f34[varint=0] f35[varint=0] f37[bytes=10] f38[varint=0] f40[bytes=1] f44[varint=1460603857671352] f45[varint=0] f47[varint=1] f48[varint=0] f49[bytes=2] f51[varint=0] f54[varint=0] f63[bytes=19] f65[varint=0] f68[varint=0] f73[varint=0] f75[bytes=2] f80[varint=0] f81[varint=0] f91[bytes=2] f99[bytes=938] f104[varint=1] f105[varint=1] f106[bytes=57] f109[bytes=8] f116[bytes=0] f125[varint=1] f130[bytes=40] f135[bytes=9] f141[varint=0] f148[varint=0] f149[varint=0] f151[bytes=7] f152[varint=0] f162[varint=0] f166[varint=0] f167[varint=0] f170[bytes=4] f173[varint=0] f181[bytes=0] f191[bytes=0] f195[varint=0] f199[varint=0] f205[bytes=0] f218[bytes=2473] f220[bytes=190] f224[varint=0] f225[varint=0] f227[bytes=10] f239[bytes=3290] f242[bytes=12] f243[bytes=225] f248[bytes=33] f249[bytes=13,bytes=20,bytes=20] f250[varint=1] f265[bytes=341] f266[bytes=42] f279[bytes=12] f284[bytes=761] f286[varint=0] f288[bytes=70] f289[bytes=4] f293[bytes=2] f295[bytes=74] f297[varint=0] f301[bytes=42] f303[varint=0] f304[bytes=6] f305[bytes=36] f306[varint=1] f307[varint=1] f313[bytes=0] f316[bytes=177] f321[varint=0] f323[bytes=4] f329[varint=1] f330[varint=0] f332[varint=0] f337[bytes=20] f343[varint=0] f344[varint=0] f347[bytes=20] f349[varint=0] f365[bytes=4] f370[bytes=227] f373[bytes=111] f378[bytes=0] f383[bytes=2] f385[bytes=43] f390[bytes=268] f391[bytes=431] f395[bytes=234] f396[bytes=0] f399[bytes=492,bytes=2742] f400[bytes=654] f403[bytes=191] f408[bytes=6] f414[bytes=0] f417[varint=0] f424[varint=4] f432[varint=0] f440[varint=1] f449[varint=1] f450[varint=1] f456[bytes=99] f458[bytes=6] f459[bytes=58] f460[bytes=36] f463[varint=0] f466[bytes=0] f468[varint=0] f478[bytes=8] f480[varint=0] f486[bytes=22] f492[bytes=4] f494[varint=0] f495[varint=0] f499[varint=0] f502[bytes=30] f510[bytes=339] f515[bytes=8] f520[varint=1] f524[varint=0] f531[bytes=76] f532[varint=0] f538[varint=1] f550[bytes=6] f555[bytes=27] f563[bytes=32] f566[bytes=1665] f567[varint=0] f569[bytes=240] f1001[varint=0] f1009[bytes=942] f1010[varint=0] f1019[bytes=0] f1033[varint=0] f1035[bytes=233] f1039[bytes=0] f1040[bytes=0] f1045[varint=1] f1049[bytes=2] f1053[bytes=228] f1054[bytes=2] f1056[bytes=17] f1062[bytes=0] f1066[bytes=2] f1069[bytes=12] f1077[bytes=2] f1084[varint=3] f1088[bytes=2641] f1091[varint=0] f1092[varint=0] f1093[varint=0] f1097[bytes=34] f1099[bytes=7] f1102[bytes=6]
+23:36:48  [23:36:48] FEED item a[0] id=7703064040386332361 type=0 static=ok redirect=ok dur=18234
+23:36:48  [23:36:48] FEED mix a[0] name=抽象 id=1575899869053982
+23:36:48  [23:36:48] FEED first url[7703064040386332361]: https://api-play.amemv.com/aweme/v1/play/?video_id=v0200fg10000dbjcf8nog65sqq4htlqg&line=0&file_id=ff1b9a9336fc4c23876c7fc08d911c18&sign=645
+23:36:48  [23:36:48] FEED item a[1] id=7703565046123136185 type=0 static=ok redirect=ok dur=10611
+23:36:48  [23:36:48] FEED mix a[1] name=轻松熊 id=1569724621803521
+23:36:48  [23:36:48] FEED item a[2] id=7708013338211027835 type=0 static=ok redirect=ok dur=8667
+23:36:48  [23:36:48] FEED mix a[2] name=儿童心理学 id=1656409646504968
+23:36:48  [23:36:48] FEED item a[3] id=7703904567582392035 type=0 static=ok redirect=ok dur=10134
+23:36:48  [23:36:48] FEED mix a[3] name=小猫踏步舞 id=7695779545129584690
+23:36:48  [23:36:48] FEED item a[4] id=7703051070713630154 type=0 static=ok redirect=ok dur=10300
+23:36:48  [23:36:48] FEED mix a[4] name=可爱土狗 id=1658473013182476
+23:36:48  [23:36:48] FEED skip-item a[5] id=7713161868860610149 type=0 dur=0 reason=nodur
+23:36:48  [23:36:48] FEED mobile page refresh_index=1: awemes=6 usable=5 filtered=1 redirect=5 total_seen=5
+23:36:48  [23:36:48] ENGINE merge total=5 index=0 replace=false auto=true redirect=5
+23:36:48  [23:36:48] ENGINE needMore (index=0 count=5)
+23:36:48  [23:36:48] SIGNER sign path=/aweme/v2/feed/ pf=default a_bogus len=180
+23:36:48  [23:36:48] FEED mobile GET refresh_index=2 cold=0 count=10 bogus_len=180 seen=5
+23:36:48  [23:36:48] MGR url idx=0 src=redirect forced
+23:36:48  [23:36:48] MGR acquire idx=0 total=1
+23:36:48  [23:36:48] MGR cold-start defer neighbors=[1, 2]
+23:36:48  [23:36:48] FEEDCOLL scrollTo idx=0 y=0.0 items=5
+23:36:49  [23:36:48] DMLOAD id=7703064040386332361 dur=18234
+23:36:49  [23:36:48] MGR ready idx=0
+23:36:49  [23:36:48] MGR url idx=1 src=static age=0s
+23:36:49  [23:36:48] MGR acquire idx=1 total=2
+23:36:49  [23:36:48] MGR url idx=2 src=static age=0s
+23:36:49  [23:36:48] MGR acquire idx=2 total=3
+23:36:49  [23:36:48] MGR cold-start neighbors acquired=[1, 2]
+23:36:49  [23:36:49] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:36:49  [23:36:49] DANM get id=7703064040386332361 [0-18s] ttwid=127
+23:36:49  [23:36:49] MGR ready idx=1
+23:36:49  [23:36:49] MGR first frame ready (launch overlay dismiss)
+23:36:49  [23:36:49] MGR ready idx=2
+23:36:50  [23:36:50] FEED proto root fields=1,2,3,4,5,7,8,9,10,14,17,18,21,23,24 awemes=6 (refresh_index=2)
+23:36:50  [23:36:50] FEED video-dump a[0] f1[bytes=347] f2[bytes=995] f3[varint=3840] f4[varint=2160] f5[bytes=8] f6[bytes=980] f7[bytes=7] f8[bytes=1498] f9[varint=1] f10[bytes=347] f11[bytes=2858] f13[varint=330667] f14[bytes=1498] f15[varint=1] f16[bytes=349] f17[varint=0] f18[bytes=347] f21[varint=1796139739] f22[varint=1] f23[bytes=0] f24[varint=0] f26[bytes=0] f29[bytes=2003] f30[bytes=3351] f33[varint=0] f34[bytes=0] f41[bytes=1734] f44[bytes=4]
+23:36:50  [23:36:50] FEED aweme-dump a[0] f1[bytes=19] f2[bytes=183] f3[varint=1793450100] f4[bytes=4135] f5[bytes=4198] f6[bytes=1456] f7[bytes=16416] f8[bytes=472] f9[varint=0] f10[bytes=56] f11[bytes=63] f13[varint=12] f14[bytes=54,bytes=60,bytes=51,bytes=49] f17[varint=0] f18[bytes=488] f19[bytes=1086] f21[bytes=0] f25[varint=0] f27[varint=0] f29[varint=330667] f30[varint=0] f34[varint=0] f35[varint=0] f37[bytes=10] f38[varint=0] f40[bytes=1] f44[varint=7523789571021472826] f45[varint=0] f47[varint=1] f48[varint=0] f49[bytes=0] f51[varint=0] f54[varint=0] f63[bytes=19] f65[varint=0] f68[varint=0] f73[varint=0] f75[bytes=2] f80[varint=0] f81[varint=0] f91[bytes=2] f99[bytes=46] f104[varint=1] f105[varint=2] f106[bytes=79] f109[bytes=8] f116[bytes=0] f125[varint=1] f130[bytes=40] f135[bytes=9] f141[varint=0] f148[varint=0] f149[varint=0] f151[bytes=6] f152[varint=0] f162[varint=0] f166[varint=0] f167[varint=0] f170[bytes=4] f173[varint=0] f181[bytes=0] f191[bytes=0] f195[varint=0] f199[varint=0] f205[bytes=0] f218[bytes=3346] f220[bytes=190] f224[varint=0] f225[varint=0] f227[bytes=10] f239[bytes=3285] f242[bytes=12] f243[bytes=225] f248[bytes=33] f249[bytes=19,bytes=20,bytes=16] f250[varint=1] f265[bytes=341] f266[bytes=42] f279[bytes=6] f284[bytes=822] f286[varint=0] f289[bytes=4] f293[bytes=2] f295[bytes=74] f297[varint=0] f301[bytes=42] f303[varint=0] f304[bytes=6] f305[bytes=118] f306[varint=1] f307[varint=1] f313[bytes=0] f316[bytes=202] f321[varint=0] f323[bytes=4] f329[varint=1] f330[varint=0] f332[varint=0] f337[bytes=20] f343[varint=0] f344[varint=0] f347[bytes=20] f348[bytes=32] f349[varint=0] f365[bytes=4] f370[bytes=227] f373[bytes=111] f378[bytes=0] f383[bytes=2] f385[bytes=48] f390[bytes=268] f391[bytes=455] f395[bytes=126] f396[bytes=0] f399[bytes=544,bytes=2702] f400[bytes=706] f403[bytes=189] f408[bytes=6] f414[bytes=0] f417[varint=0] f424[varint=4] f432[varint=18446744073709551615] f440[varint=1] f449[varint=1] f450[varint=1] f456[bytes=99] f458[bytes=6] f459[bytes=137] f460[bytes=45] f463[varint=0] f466[bytes=0] f468[varint=0] f478[bytes=8] f480[varint=0] f483[bytes=2337] f486[bytes=22] f492[bytes=4] f494[varint=0] f495[varint=0] f499[varint=0] f510[bytes=339] f515[bytes=8] f520[varint=1] f524[varint=0] f531[bytes=76] f538[varint=1] f550[bytes=6] f555[bytes=27] f563[bytes=40,bytes=32,bytes=52,bytes=44] f566[bytes=1692] f567[varint=0] f569[bytes=253] f1001[varint=0] f1009[bytes=949] f1019[bytes=0] f1033[varint=0] f1035[bytes=234] f1039[bytes=0] f1040[bytes=0] f1045[varint=1] f1049[bytes=2] f1053[bytes=198] f1054[bytes=2] f1056[bytes=17] f1062[bytes=0] f1066[bytes=2] f1069[bytes=0] f1077[bytes=2] f1084[varint=3] f1088[bytes=1420] f1091[varint=0] f1092[varint=0] f1093[varint=0] f1097[bytes=34] f1099[bytes=7] f1102[bytes=6] f1103[bytes=17]
+23:36:50  [23:36:50] FEED item a[0] id=7702517664530418944 type=0 static=ok redirect=ok dur=330667
+23:36:50  [23:36:50] FEED mix a[0] name=非遗守护人 id=1658261432749067
+23:36:50  [23:36:50] FEED first url[7702517664530418944]: https://api-play.amemv.com/aweme/v1/play/?video_id=v0200fg10000dbidbhvog65ln6m7e2s0&line=0&file_id=0b8930ec3c624ee482ca7d220aa55486&sign=889
+23:36:50  [23:36:50] FEED item a[1] id=7707529334291416027 type=0 static=ok redirect=ok dur=10008
+23:36:50  [23:36:50] FEED mix a[1] name=绅士是我最不值一提的优点 id=7707181047955326991
+23:36:50  [23:36:50] FEED item a[2] id=7702831112628974002 type=0 static=ok redirect=ok dur=9067
+23:36:50  [23:36:50] FEED item a[3] id=7713216229615617253 type=0 static=ok redirect=ok dur=10285
+23:36:50  [23:36:50] FEED item a[4] id=7713460847629593481 type=0 static=ok redirect=ok dur=7667
+23:36:50  [23:36:50] FEED mix a[4] name= id=
+23:36:50  [23:36:50] FEED item a[5] id=7711884796818214355 type=0 static=ok redirect=ok dur=5271
+23:36:50  [23:36:50] FEED mobile page refresh_index=2: awemes=6 usable=6 filtered=0 redirect=6 total_seen=11
+23:36:50  [23:36:50] ENGINE merge total=11 index=0 replace=false auto=false redirect=6
+23:36:52  [23:36:51] DANM cap-hit [0-18s] n=490 → split
+23:36:52  [23:36:51] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:36:52  [23:36:51] DANM get id=7703064040386332361 [0-9s] ttwid=127
+23:36:52  [23:36:52] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:36:52  [23:36:52] DANM get id=7703064040386332361 [9-18s] ttwid=127
+23:36:53  [23:36:52] DANM all-segments done id=7703064040386332361 total=490 retry=0
+23:36:53  [23:36:52] DMLOAD done id=7703064040386332361 total=490
+23:36:54  [23:36:53] QUICK panel open (ok) mix=1
+23:36:56  [23:36:56] DMSYNC t=6s due=187 marked=27 items=490 stall=0
+23:36:58  [23:36:57] QUICK select home sec=MS4wLjABAAAAMWqXlh8BARX1euE4Uu-7SqwW6ZsRuTBhRg_NeGyO42VkZwWruXzY8OjHo-JXkKN4
+23:36:58  [23:36:58] ROOT profile open → MS4wLjABAAAAMWqX... (数据由 DYProfileScreen.onAppear 发起)
+23:36:58  [23:36:58] SESSION webview attached (hidden, non-interactive) for real layout
+23:36:58  [23:36:58] SESSION boot → https://www.douyin.com/user/MS4wLjABAAAAMWqXlh8BARX1euE4Uu-7SqwW
+23:36:58  [23:36:58] SIGNER sign path=/aweme/v1/web/tab/feed/ pf=default a_bogus len=180
+23:36:58  [23:36:58] PROFILE seed tab/feed (取 UIFID_TEMP)
+23:36:59  [23:36:59] SESSION[p1] hooked=0 → evaluateJavaScript 补装 hook
+23:37:00  [23:37:00] DMSYNC t=10s due=306 marked=51 items=490 stall=0
+23:37:00  [23:37:00] PROFILE seed diag http=200 setCookieLen=226 setCookie=UIFID_TEMP=b684c79658e5909c916769b2e80c406ed39ea89d6c7cce823581f3f595501a3485b34835c0e9cbd8255f7f6d91699143a5793ff89289d21db2e7fde3c5c84645cd37c60626074bf52db64f8a18dddbef; expires=Mon, 03 Jan 2028 15 jar=[UIFID_TEMP]
+23:37:00  [23:37:00] PROFILE seed done uifid=yes
+23:37:00  [23:37:00] SIGNER sign path=/aweme/v1/web/aweme/post/ pf=Win32 a_bogus len=168
+23:37:00  [23:37:00] PROFILE GET /aweme/v1/web/aweme/post/ uifid=160
+23:37:00  [23:37:00] NATIVE post cursor=0 http=200 len=0 body=
+23:37:02  [23:37:01] SESSION ready (stable hook #2, +3.5s) → 队列 3 条待发
+23:37:02  [23:37:01] SESSION page URL → https://www.douyin.com/user/MS4wLjABAAAAMWqXlh8BARX1euE4Uu-7SqwW6ZsRuTBhRg_NeGyO42VkZwWruXzY8OjHo-JXkKN4 (referer 对齐 myDV u11.F0)
+23:37:02  [23:37:01] SESSION fire profcap → /aweme/v1/web/user/profile/other/?device_platform=webapp&aid=6383&channel=channel_pc_web&sec_user_id
+23:37:02  [23:37:01] SESSION fire postcap → /aweme/v1/web/aweme/post/?device_platform=webapp&aid=6383&channel=channel_pc_web&sec_user_id=MS4wLjA
+23:37:02  [23:37:02] SESSION page-url https://www.douyin.com/aweme/v1/web/user/profile/other/?device_platform=webapp&aid=6383&channel=channel_pc_web&sec_user_id=MS4wLjABAAAAMWqXlh8BARX1euE4Uu-7SqwW6ZsRuTBhRg_NeGyO42VkZwWruXzY8OjHo-JXkKN4&publish_video_strate
+23:37:02  [23:37:02] SESSION page-url https://www.douyin.com/aweme/v1/web/aweme/post/?device_platform=webapp&aid=6383&channel=channel_pc_web&sec_user_id=MS4wLjABAAAAMWqXlh8BARX1euE4Uu-7SqwW6ZsRuTBhRg_NeGyO42VkZwWruXzY8OjHo-JXkKN4&count=100&max_cursor=0&locat
+23:37:02  [23:37:02] SESSION page-req len=9913 u=https://www.douyin.com/aweme/v1/web/user/profile/other/?device_platform=webapp&aid=6383&channel=channel_pc_web&sec_user_
+23:37:02  [23:37:02] CAP profile ok nick=Tella要吃竹笙 fans=64597 works=155
+23:37:02  [23:37:02] CAP profcap len=9913
+23:37:02  [23:37:02] CAP profile ok nick=Tella要吃竹笙 fans=64597 works=155
+23:37:03  [23:37:03] SESSION page-url https://www.douyin.com/aweme/v1/web/social/count?device_platform=webapp&aid=6383&channel=channel_pc_web&source=6&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&support_h265=0&support_dash=0&cpu_core_num=
+23:37:03  [23:37:03] SESSION page-url https://www.douyin.com/aweme/v1/web/emoji/list?device_platform=webapp&aid=6383&channel=channel_pc_web&publish_video_strategy_type=2&need_all=true&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&support_h2
+23:37:03  [23:37:03] PAGE POST URL[0]=https://www.douyin.com/aweme/v1/web/aweme/post/?device_platform=webapp&aid=6383&channel=channel_pc_w
+23:37:03  [23:37:03] PAGE POST URL[1]=eb&sec_user_id=MS4wLjABAAAAMWqXlh8BARX1euE4Uu-7SqwW6ZsRuTBhRg_NeGyO42VkZwWruXzY8OjHo-JXkKN4&max_curs
+23:37:03  [23:37:03] PAGE POST URL[2]=or=0&locate_query=false&show_live_replay_strategy=1&need_time_list=1&time_list_query=0&whale_cut_tok
+23:37:03  [23:37:03] PAGE POST URL[3]=en=&cut_version=1&count=18&publish_video_strategy_type=2&from_user_page=1&update_version_code=170400
+23:37:03  [23:37:03] PAGE POST URL[4]=&pc_client_type=1&pc_libra_divert=Mac&support_h265=0&support_dash=0&cpu_core_num=4&version_code=2901
+23:37:03  [23:37:03] PAGE POST URL[5]=00&version_name=29.1.0&cookie_enabled=true&screen_width=1920&screen_height=1080&browser_language=zh-
+23:37:03  [23:37:03] PAGE POST URL[6]=CN&browser_platform=MacIntel&browser_name=WebKit&browser_version=605.1.15&browser_online=true&engine
+23:37:03  [23:37:03] PAGE POST URL[7]=_name=WebKit&engine_version=605.1.15&os_name=Mac%20OS&os_version=10.15.7&device_memory=&platform=PC&
+23:37:03  [23:37:03] PAGE POST URL[8]=webid=7709513930952132130&uifid=345cfe00e97530433c091849566232757dfe3c107e9002aabfe9f3224b4e5347588b
+23:37:03  [23:37:03] PAGE POST URL[9]=2c0ae903eff1332f7d0b8fbb734761bff20526df0e54a1220c39e4ef53f11103baaaf3a357dea4d96e2558e1d19bf79ca570
+23:37:03  [23:37:03] PAGE POST URL[10]=91e4596a19e4f0ea4890ead130f5091767bde89a8a77b633ba981990762f43f311cc3ba764651e191057e8ec199fbdd7bc4f
+23:37:03  [23:37:03] PAGE POST URL[11]=e1c89852c7cc7441e7ce33ab40f94a4e6c2fbedc18a85aaf1f1d&a_bogus=mXMcveWyQZ%2FjKdFb8CnUHjcleu6lrs8y7liKb
+23:37:03  [23:37:03] SESSION page-url https://www.douyin.com/aweme/v1/web/seo/inner/link/?device_platform=webapp&aid=6383&channel=channel_pc_web&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&support_h265=0&support_dash=0&cpu_core_num=4&vers
+23:37:03  [23:37:03] SESSION page-url https://www.douyin.com/aweme/v1/web/user/profile/other/?device_platform=webapp&aid=6383&channel=channel_pc_web&publish_video_strategy_type=2&source=channel_pc_web&sec_user_id=MS4wLjABAAAAMWqXlh8BARX1euE4Uu-7SqwW6ZsRuTBhR
+23:37:03  [23:37:03] SESSION page-url https://www.douyin.com/aweme/v1/web/solution/resource/list/?spot_keys=7359502129541449780_douyin_pc_tab&app_id=6383&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&support_h265=0&support_dash=0&cpu_core_n
+23:37:03  [23:37:03] SESSION page-url https://www.douyin.com/aweme/v1/web/page/turn/offline?device_platform=webapp&aid=6383&channel=channel_pc_web&pc_client_type=1&pc_libra_divert=Mac&update_version_code=170400&support_h265=0&support_dash=0&version_code=1704
+23:37:03  [23:37:03] SESSION page-url https://www.douyin.com/aweme/v1/web/get/user/settings/?device_platform=webapp&aid=6383&channel=channel_pc_web&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&support_h265=0&support_dash=0&cpu_core_num=4&v
+23:37:03  [23:37:03] NATIVE POST URL[0]=https://www.douyin.com/aweme/v1/web/aweme/post/?device_platform=webapp&aid=6383&channel=channel_pc_w
+23:37:03  [23:37:03] NATIVE POST URL[1]=eb&sec_user_id=MS4wLjABAAAAMWqXlh8BARX1euE4Uu-7SqwW6ZsRuTBhRg_NeGyO42VkZwWruXzY8OjHo-JXkKN4&count=10
+23:37:03  [23:37:03] NATIVE POST URL[2]=0&max_cursor=0&locate_item_id=&locate_query=false&show_live_replay_strategy=1&need_time_list=1&time_
+23:37:03  [23:37:03] NATIVE POST URL[3]=list_query=0&whale_cut_token=&cut_version=1&publish_video_strategy_type=2&from_user_page=1&version_c
+23:37:03  [23:37:03] NATIVE POST URL[4]=ode=290100&version_name=29.1.0&a_bogus=xfBnf7y7xZQcCd%2FbYOntHJFU7%2FDlrPSyZeidbqCP9OPcyZtcPuPUmaefc
+23:37:03  [23:37:03] NATIVE POST URL[5]=xFksFOW38pswo17onelbDdcNTUzpCHkomkvS2JSXsAAI7XLMqN2bzJQLrbpew0Fowsn0RTqeA5UiIJI%2FUtqgVdAkHQY%2FQ-te
+23:37:03  [23:37:03] NATIVE POST URL[6]=%2FuFQRWBFZOjk%2FubY9sg1uWIdZZziMs2yfjoQBodsej%3D&verifyFp=verify_mwm79xfj_Bam2nTS8_v97J_4u3t_9fkO_R
+23:37:03  [23:37:03] NATIVE POST URL[7]=Ed03UTcRSY4&fp=verify_mwm79xfj_Bam2nTS8_v97J_4u3t_9fkO_REd03UTcRSY4&uifid=345cfe00e97530433c09184956
+23:37:03  [23:37:03] NATIVE POST URL[8]=6232757dfe3c107e9002aabfe9f3224b4e5347588b2c0ae903eff1332f7d0b8fbb734761bff20526df0e54a1220c39e4ef53
+23:37:03  [23:37:03] NATIVE POST URL[9]=f11103baaaf3a357dea4d96e2558e1d19bf79ca57091e4596a19e4f0ea4890ead130f5091767bde89a8a77b633ba98199076
+23:37:03  [23:37:03] SESSION page-req len=149269 u=https://www.douyin.com/aweme/v1/web/aweme/post/?device_platform=webapp&aid=6383&channel=channel_pc_web&sec_user_id=MS4wLjABAAAAMWqXlh8BARX1euE4Uu-7SqwW6ZsRuTBhRg_NeGyO42VkZwWruXzY8OjHo-JXkKN4&count=100&max_cursor=0&locate_item_id=&locate_query=false&show_live_replay_strategy=1&need_time_list=1&time_
+23:37:03  [23:37:03] CAP post TIME LIST ["2026·11","2026·10","2026·09","2026·08","2026·07","2026·06","2026·05","2026·04","2026·03","2026·02","2026·01","2025·11","2025·10","2025·09","2025·07","2025·06","2025·05","2025·04","2025·03","2025·02","2025·01","2024·12","2024·11","2024·10"]
+23:37:03  [23:37:03] CAP post ok n=44 hasMore=1 cursor=1780165443000 maxCursor=1780165443000
+23:37:03  [23:37:03] CAP works accumulated +44 → 44 hasMore=1
+23:37:04  [23:37:04] CAP postcap len=2825848
+23:37:04  [23:37:04] CAP post ok n=44 hasMore=1 cursor=1780165443000 maxCursor=1780165443000
+23:37:04  [23:37:04] SESSION page-req len=11092 u=https://www.douyin.com/aweme/v1/web/user/profile/other/?device_platform=webapp&aid=6383&channel=channel_pc_web&publish_v
+23:37:04  [23:37:04] CAP profile ok nick=Tella要吃竹笙 fans=64597 works=157
+23:37:04  [23:37:04] DMSYNC t=15s due=382 marked=73 items=490 stall=0
+23:37:08  [23:37:08] SESSION page-url https://www.douyin.com/aweme/v1/web/hot/search/list/?device_platform=webapp&aid=6383&channel=channel_pc_web&detail_list=1&source=6&main_billboard_count=5&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&su
+23:37:08  [23:37:08] SESSION page-url https://www.douyin.com/aweme/v1/web/external/notification/?device_platform=webapp&aid=6383&channel=channel_pc_web&os=1&client_type=1&scene=admin_pc_push&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&sup
+23:37:08  [23:37:08] SESSION page-url https://www.douyin.com/aweme/v1/web/get/user/risklevel/?device_platform=webapp&aid=6383&channel=channel_pc_web&publish_video_strategy_type=2&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&support_h265=0&
+23:37:08  [23:37:08] SESSION page-url https://www.douyin.com/aweme/v1/web/query/user/?device_platform=webapp&aid=6383&channel=channel_pc_web&publish_video_strategy_type=2&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&support_h265=0&support_
+23:37:08  [23:37:08] SESSION page-url https://www.douyin.com/aweme/v1/web/im/get/online_feedback/entrance/?device_platform=webapp&aid=6383&channel=673&publish_video_strategy_type=2&app_id=10001&entrance=IM6383-3586&pc_client_type=1&pc_libra_divert=Mac&update
+23:37:08  [23:37:08] CAP post scroll-more → page-native lazy paging (no self-issued URL)
+23:37:12  [23:37:12] CAP post scroll-more → page-native lazy paging (no self-issued URL)
+23:37:15  [23:37:15] QUICK panel open (ok) mix=1
+23:37:19  [23:37:19] QUICK select mix id=1575899869053982 aweme=7703064040386332361
+23:37:19  [23:37:19] SIGNER sign path=/aweme/v1/web/series/aweme/ pf=Win32 a_bogus len=168
+23:37:20  [23:37:19] PROFILE GET /aweme/v1/web/series/aweme/ uifid=160
+23:37:20  [23:37:19] NATIVE series/aweme cursor=0 http=200 len=159 body={"aweme_list":null,"fail_reason":"参数不合法","log_pb":{"impr_id"
+23:37:20  [23:37:19] CAP mix ok n=0 mixName=
+23:37:20  [23:37:19] CAP mix empty body={"aweme_list":null,"fail_reason":"参数不合法","log_pb":{"impr_id"
+23:37:20  [23:37:20] SESSION page URL → https://www.douyin.com/collection/1575899869053982 (referer 对齐 myDV u11.F0)
+23:37:20  [23:37:20] SESSION fire mixcap → /aweme/v1/web/mix/aweme/?mix_id=1575899869053982&cursor=0&count=20&source=channel_page
+23:37:21  [23:37:21] SESSION page-url https://www.douyin.com/aweme/v1/web/mix/aweme/?mix_id=1575899869053982&cursor=0&count=20&source=channel_page&msToken=nTPgRaOYAg1QTxEoWGOO8bkQL11VgsOuohBWouApU0zEQ0S1nGyf3kjVbAyRBPIV6fUIkuTlzn8g__DVOT1-KDQ_ifrnh1Jgc_lmmC2
+23:37:21  [23:37:21] SESSION page-req len=93 u=https://www.douyin.com/aweme/v1/web/mix/aweme/?mix_id=1575899869053982&cursor=0&count=20&source=channel_page&msToken=nTP
+23:37:21  [23:37:21] CAP mixcap len=93
+23:37:21  [23:37:21] CAP mix ok n=0 mixName=
+23:37:21  [23:37:21] CAP mix empty body={"aweme_list":null,"log_pb":{"impr_id":"20261129233720357D25
+23:37:38  [23:37:38] SESSION page-url https://www.douyin.com/aweme/v1/web/app/installed/?device_platform=webapp&aid=6383&channel=channel_pc_web&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&support_h265=0&support_dash=0&cpu_core_num=4&versi
+23:37:52  [23:37:52] SESSION idle teardown (30s) total=3
+23:37:56  [23:37:56] QUICK panel open (ok) mix=1
+23:38:01  [23:38:01] QUICK select mix id=1575899869053982 aweme=7703064040386332361
+23:38:02  [23:38:01] SESSION webview attached (hidden, non-interactive) for real layout
+23:38:02  [23:38:01] SESSION boot → https://www.douyin.com/?recommend=1
+23:38:02  [23:38:01] SIGNER sign path=/aweme/v1/web/series/aweme/ pf=Win32 a_bogus len=168
+23:38:02  [23:38:01] PROFILE GET /aweme/v1/web/series/aweme/ uifid=160
+23:38:02  [23:38:02] NATIVE series/aweme cursor=0 http=200 len=159 body={"aweme_list":null,"fail_reason":"参数不合法","log_pb":{"impr_id"
+23:38:02  [23:38:02] CAP mix ok n=0 mixName=
+23:38:02  [23:38:02] CAP mix empty body={"aweme_list":null,"fail_reason":"参数不合法","log_pb":{"impr_id"
+23:38:03  [23:38:03] SESSION[p1] hooked=0 → evaluateJavaScript 补装 hook
+23:38:05  [23:38:05] SESSION page-url /aweme/v1/web/aweme/detail/?device_platform=webapp&aid=6383&channel=channel_pc_web&aweme_id=7710992824283762569&request_source=600&origin_type=quick_player&pc_client_type=1&pc_libra_divert=Mac&support_h265=0&support_dash
+23:38:05  [23:38:05] SESSION ready (stable hook #2, +3.5s) → 队列 2 条待发
+23:38:05  [23:38:05] SESSION page URL → https://www.douyin.com/collection/1575899869053982 (referer 对齐 myDV u11.F0)
+23:38:05  [23:38:05] SESSION fire mixcap → /aweme/v1/web/mix/aweme/?mix_id=1575899869053982&cursor=0&count=20&source=channel_page
+23:38:05  [23:38:05] SESSION page-req len=122495 u=/aweme/v1/web/aweme/detail/?device_platform=webapp&aid=6383&channel=channel_pc_web&aweme_id=7710992824283762569&request_
+23:38:06  [23:38:06] SESSION page-url /aweme/v1/web/mix/aweme/?mix_id=1575899869053982&cursor=0&count=20&source=channel_page
+23:38:06  [23:38:06] CAP mixcap len=93
+23:38:06  [23:38:06] CAP mix ok n=0 mixName=
+23:38:06  [23:38:06] CAP mix empty body={"aweme_list":null,"log_pb":{"impr_id":"202611292338055A8530
+23:38:06  [23:38:06] CAP mixcap len=93
+23:38:06  [23:38:06] CAP mix ok n=0 mixName=
+23:38:06  [23:38:06] CAP mix empty body={"aweme_list":null,"log_pb":{"impr_id":"202611292338055A8530
+23:38:08  [23:38:07] SESSION page-url https://www.douyin.com/aweme/v1/web/social/count?device_platform=webapp&aid=6383&channel=channel_pc_web&source=6&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&support_h265=0&support_dash=0&cpu_core_num=
+23:38:08  [23:38:07] SESSION page-url /aweme/v1/web/douyin/select/tab/course/catagory/tag/?device_platform=webapp&aid=6383&channel=channel_pc_web&tab_id=screen_course_page&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&support_h265=0&support
+23:38:08  [23:38:07] SESSION page-url /aweme/v1/web/solution/resource/list/?spot_keys=7359502129541449780_douyin_pc_discover_subtab&app_id=6383&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&support_h265=0&support_dash=0&cpu_core_num=4&versi
+23:38:08  [23:38:07] SESSION page-url /aweme/v1/web/solution/resource/list/?spot_keys=7359502129541449780_douyin_pc_tab&app_id=6383&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&support_h265=0&support_dash=0&cpu_core_num=4&version_code=1704
+23:38:08  [23:38:07] SESSION page-url /aweme/v1/web/page/turn/offline?device_platform=webapp&aid=6383&channel=channel_pc_web&pc_client_type=1&pc_libra_divert=Mac&update_version_code=170400&support_h265=0&support_dash=0&version_code=170400&version_name=17.4.0
+23:38:08  [23:38:07] SESSION page-url https://www.douyin.com/aweme/v1/web/get/user/settings/?device_platform=webapp&aid=6383&channel=channel_pc_web&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&support_h265=0&support_dash=0&cpu_core_num=4&v
+23:38:09  [23:38:08] SESSION page-url https://www.douyin.com/aweme/v1/web/solution/resource/list/?app_id=6383&spot_keys=7359502129541449780_douyin_pc_banner
+23:38:10  [23:38:10] ENGINE next -> index=1
+23:38:10  [23:38:10] MGR url idx=3 src=static age=82s
+23:38:10  [23:38:10] MGR acquire idx=3 total=4
+23:38:10  [23:38:10] FEEDCOLL scrollTo idx=1 y=1080.0 items=11
+23:38:11  [23:38:10] DMLOAD id=7703565046123136185 dur=10611
+23:38:11  [23:38:10] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:38:11  [23:38:10] DANM get id=7703565046123136185 [0-10s] ttwid=127
+23:38:11  [23:38:11] DANM all-segments done id=7703565046123136185 total=343 retry=0
+23:38:11  [23:38:11] DMLOAD done id=7703565046123136185 total=343
+23:38:12  [23:38:12] QUICK panel open (ok) mix=1
+23:38:13  [23:38:12] SESSION page-url https://www.douyin.com/aweme/v1/web/hot/search/list/?device_platform=webapp&aid=6383&channel=channel_pc_web&detail_list=1&source=6&main_billboard_count=5&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&su
+23:38:13  [23:38:12] SESSION page-url https://www.douyin.com/aweme/v1/web/external/notification/?device_platform=webapp&aid=6383&channel=channel_pc_web&os=1&client_type=1&scene=admin_pc_push&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&sup
+23:38:15  [23:38:15] DMSYNC t=4s due=160 marked=24 items=343 stall=0
+23:38:15  [23:38:15] QUICK select mix id=1569724621803521 aweme=7703565046123136185
+23:38:16  [23:38:16] SIGNER sign path=/aweme/v1/web/series/aweme/ pf=Win32 a_bogus len=168
+23:38:16  [23:38:16] PROFILE GET /aweme/v1/web/series/aweme/ uifid=160
+23:38:16  [23:38:16] NATIVE series/aweme cursor=0 http=200 len=159 body={"aweme_list":null,"fail_reason":"参数不合法","log_pb":{"impr_id"
+23:38:16  [23:38:16] CAP mix ok n=0 mixName=
+23:38:16  [23:38:16] CAP mix empty body={"aweme_list":null,"fail_reason":"参数不合法","log_pb":{"impr_id"
+23:38:17  [23:38:16] SESSION page URL → https://www.douyin.com/collection/1569724621803521 (referer 对齐 myDV u11.F0)
+23:38:17  [23:38:16] SESSION fire mixcap → /aweme/v1/web/mix/aweme/?mix_id=1569724621803521&cursor=0&count=20&source=channel_page
+23:38:18  [23:38:17] SESSION page-url https://www.douyin.com/aweme/v1/web/mix/aweme/?mix_id=1569724621803521&cursor=0&count=20&source=channel_page
+23:38:18  [23:38:17] SESSION page-url https://www.douyin.com/aweme/v1/web/query/user/?device_platform=webapp&aid=6383&channel=channel_pc_web&publish_video_strategy_type=2&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&support_h265=0&support_
+23:38:18  [23:38:17] SESSION page-url https://www.douyin.com/aweme/v1/web/get/user/risklevel/?device_platform=webapp&aid=6383&channel=channel_pc_web&publish_video_strategy_type=2&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&support_h265=0&
+23:38:18  [23:38:17] SESSION page-url https://www.douyin.com/aweme/v1/web/im/get/online_feedback/entrance/?device_platform=webapp&aid=6383&channel=673&publish_video_strategy_type=2&app_id=10001&entrance=IM6383-3586&pc_client_type=1&pc_libra_divert=Mac&update
+23:38:18  [23:38:17] CAP mixcap len=93
+23:38:18  [23:38:17] CAP mix ok n=0 mixName=
+23:38:18  [23:38:17] CAP mix empty body={"aweme_list":null,"log_pb":{"impr_id":"20261129233817380976
+23:38:18  [23:38:17] SESSION page-req len=93 u=https://www.douyin.com/aweme/v1/web/mix/aweme/?mix_id=1569724621803521&cursor=0&count=20&source=channel_page
+23:38:19  [23:38:19] DMSYNC t=8s due=230 marked=51 items=343 stall=0
+23:38:29  [23:38:29] MGR ready idx=3
+23:38:48  [23:38:47] SESSION page-url https://www.douyin.com/aweme/v1/web/app/installed/?device_platform=webapp&aid=6383&channel=channel_pc_web&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&support_h265=0&support_dash=0&cpu_core_num=4&versi
+23:38:49  [23:38:48] SESSION idle teardown (30s) total=2
+23:39:07  [23:39:07] QUICK panel open (ok) mix=1
+23:39:10  [23:39:09] QUICK select home sec=MS4wLjABAAAAep-yaMQkmAPAoo9Nr3IEpA8QSyQnvtJLBiyQH5FThjY
+23:39:10  [23:39:10] ROOT profile open → MS4wLjABAAAAep-y... (数据由 DYProfileScreen.onAppear 发起)
+23:39:10  [23:39:10] SESSION webview attached (hidden, non-interactive) for real layout
+23:39:10  [23:39:10] SESSION boot → https://www.douyin.com/user/MS4wLjABAAAAep-yaMQkmAPAoo9Nr3IEpA8Q
+23:39:10  [23:39:10] SIGNER sign path=/aweme/v1/web/aweme/post/ pf=Win32 a_bogus len=168
+23:39:10  [23:39:10] PROFILE GET /aweme/v1/web/aweme/post/ uifid=160
+23:39:10  [23:39:10] NATIVE post cursor=0 http=200 len=0 body=
+23:39:11  [23:39:11] SESSION[p1] hooked=0 → evaluateJavaScript 补装 hook
+23:39:13  [23:39:13] SESSION ready (stable hook #2, +3.0s) → 队列 3 条待发
+23:39:13  [23:39:13] SESSION page URL → https://www.douyin.com/user/MS4wLjABAAAAep-yaMQkmAPAoo9Nr3IEpA8QSyQnvtJLBiyQH5FThjY (referer 对齐 myDV u11.F0)
+23:39:13  [23:39:13] SESSION fire profcap → /aweme/v1/web/user/profile/other/?device_platform=webapp&aid=6383&channel=channel_pc_web&sec_user_id
+23:39:13  [23:39:13] SESSION fire postcap → /aweme/v1/web/aweme/post/?device_platform=webapp&aid=6383&channel=channel_pc_web&sec_user_id=MS4wLjA
+23:39:14  [23:39:14] SESSION page-url /aweme/v1/web/user/profile/other/?device_platform=webapp&aid=6383&channel=channel_pc_web&sec_user_id=MS4wLjABAAAAep-yaMQkmAPAoo9Nr3IEpA8QSyQnvtJLBiyQH5FThjY&publish_video_strategy_type=2&source=channel_page
+23:39:14  [23:39:14] SESSION page-url /aweme/v1/web/aweme/post/?device_platform=webapp&aid=6383&channel=channel_pc_web&sec_user_id=MS4wLjABAAAAep-yaMQkmAPAoo9Nr3IEpA8QSyQnvtJLBiyQH5FThjY&count=100&max_cursor=0&locate_item_id=&locate_query=false&show_live_rep
+23:39:14  [23:39:14] SESSION page-url https://www.douyin.com/aweme/v1/web/social/count?device_platform=webapp&aid=6383&channel=channel_pc_web&source=6&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&support_h265=0&support_dash=0&cpu_core_num=
+23:39:14  [23:39:14] SESSION page-url /aweme/v1/web/emoji/list?device_platform=webapp&aid=6383&channel=channel_pc_web&publish_video_strategy_type=2&need_all=true&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&support_h265=0&support_dash=0&cp
+23:39:14  [23:39:14] PAGE POST URL[0]=/aweme/v1/web/aweme/post/?device_platform=webapp&aid=6383&channel=channel_pc_web&sec_user_id=MS4wLjA
+23:39:14  [23:39:14] PAGE POST URL[1]=BAAAAep-yaMQkmAPAoo9Nr3IEpA8QSyQnvtJLBiyQH5FThjY&max_cursor=0&locate_query=false&show_live_replay_st
+23:39:14  [23:39:14] PAGE POST URL[2]=rategy=1&need_time_list=1&time_list_query=0&whale_cut_token=&cut_version=1&count=18&publish_video_st
+23:39:14  [23:39:14] PAGE POST URL[3]=rategy_type=2&from_user_page=1&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&suppo
+23:39:14  [23:39:14] PAGE POST URL[4]=rt_h265=0&support_dash=0&cpu_core_num=4&version_code=290100&version_name=29.1.0&cookie_enabled=true&
+23:39:14  [23:39:14] PAGE POST URL[5]=screen_width=1920&screen_height=1080&browser_language=zh-CN&browser_platform=MacIntel&browser_name=W
+23:39:14  [23:39:14] PAGE POST URL[6]=ebKit&browser_version=605.1.15&browser_online=true&engine_name=WebKit&engine_version=605.1.15&os_nam
+23:39:14  [23:39:14] PAGE POST URL[7]=e=Mac+OS&os_version=10.15.7&device_memory=&platform=PC&webid=7709513930952132130&uifid=345cfe00e9753
+23:39:14  [23:39:14] PAGE POST URL[8]=0433c091849566232757dfe3c107e9002aabfe9f3224b4e5347588b2c0ae903eff1332f7d0b8fbb734761bff20526df0e54a
+23:39:14  [23:39:14] PAGE POST URL[9]=1220c39e4ef53f11103baaaf3a357dea4d96e2558e1d19bf79ca57091e4596a19e4f0ea4890ead130f5091767bde89a8a77b
+23:39:14  [23:39:14] PAGE POST URL[10]=633ba981990762f43f311cc3ba764651e191057e8ec199fbdd7bc4fe1c89852c7cc7441e7ce33ab40f94a4e6c2fbedc18a85
+23:39:14  [23:39:14] PAGE POST URL[11]=aaf1f1d
+23:39:14  [23:39:14] SESSION page-url /aweme/v1/web/seo/inner/link/?device_platform=webapp&aid=6383&channel=channel_pc_web&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&support_h265=0&support_dash=0&cpu_core_num=4&version_code=170400&versio
+23:39:14  [23:39:14] SESSION page-url /aweme/v1/web/user/profile/other/?device_platform=webapp&aid=6383&channel=channel_pc_web&publish_video_strategy_type=2&source=channel_pc_web&sec_user_id=MS4wLjABAAAAep-yaMQkmAPAoo9Nr3IEpA8QSyQnvtJLBiyQH5FThjY&personal_ce
+23:39:14  [23:39:14] SESSION page-url /aweme/v1/web/solution/resource/list/?spot_keys=7359502129541449780_douyin_pc_tab&app_id=6383&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&support_h265=0&support_dash=0&cpu_core_num=4&version_code=1704
+23:39:14  [23:39:14] SESSION page-url /aweme/v1/web/page/turn/offline?device_platform=webapp&aid=6383&channel=channel_pc_web&pc_client_type=1&pc_libra_divert=Mac&update_version_code=170400&support_h265=0&support_dash=0&version_code=170400&version_name=17.4.0
+23:39:14  [23:39:14] SESSION page-url https://www.douyin.com/aweme/v1/web/get/user/settings/?device_platform=webapp&aid=6383&channel=channel_pc_web&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&support_h265=0&support_dash=0&cpu_core_num=4&v
+23:39:14  [23:39:14] CAP profcap len=9943
+23:39:14  [23:39:14] CAP profile ok nick=おいc fans=58069 works=26
+23:39:14  [23:39:14] CAP profcap len=9943
+23:39:14  [23:39:14] CAP profile ok nick=おいc fans=58069 works=26
+23:39:14  [23:39:14] NATIVE POST URL[0]=/aweme/v1/web/aweme/post/?device_platform=webapp&aid=6383&channel=channel_pc_web&sec_user_id=MS4wLjA
+23:39:14  [23:39:14] NATIVE POST URL[1]=BAAAAep-yaMQkmAPAoo9Nr3IEpA8QSyQnvtJLBiyQH5FThjY&count=100&max_cursor=0&locate_item_id=&locate_query
+23:39:14  [23:39:14] NATIVE POST URL[2]==false&show_live_replay_strategy=1&need_time_list=1&time_list_query=0&whale_cut_token=&cut_version=1
+23:39:14  [23:39:14] NATIVE POST URL[3]=&publish_video_strategy_type=2&from_user_page=1&version_code=290100&version_name=29.1.0
+23:39:14  [23:39:14] CAP postcap len=2363697
+23:39:15  [23:39:14] CAP post ok n=41 hasMore=1 cursor=1782652619000 maxCursor=1782652619000
+23:39:15  [23:39:14] CAP works accumulated +41 → 41 hasMore=1
+23:39:15  [23:39:14] CAP post page (PAGE-native template) queued cursor=1782652619000
+23:39:15  [23:39:14] CAP postcap len=73976
+23:39:15  [23:39:14] CAP post TIME LIST ["2026·11","2026·10","2026·09","2026·08","2026·07","2026·06","2026·05","2026·04","2026·03","2026·02","2026·01","2025·12","2025·11","2025·10","2025·09","2025·08","2025·07","2025·04","2025·02","2024·11","2024·08","2024·03","2024·02","2024·01","2023·10","2023·09","2023·05"]
+23:39:15  [23:39:14] CAP post ok n=41 hasMore=1 cursor=1782652619000 maxCursor=1782652619000
+23:39:15  [23:39:14] SESSION page-req len=11108 u=/aweme/v1/web/user/profile/other/?device_platform=webapp&aid=6383&channel=channel_pc_web&publish_video_strategy_type=2&s
+23:39:15  [23:39:14] CAP profile ok nick=おいc fans=58069 works=86
+23:39:15  [23:39:15] SESSION page-url https://www.douyin.com/aweme/v1/web/hot/search/list/?device_platform=webapp&aid=6383&channel=channel_pc_web&detail_list=1&source=6&main_billboard_count=5&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&su
+23:39:15  [23:39:15] SESSION page-url https://www.douyin.com/aweme/v1/web/external/notification/?device_platform=webapp&aid=6383&channel=channel_pc_web&os=1&client_type=1&scene=admin_pc_push&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&sup
+23:39:15  [23:39:15] SESSION page-url https://www.douyin.com/aweme/v1/web/get/user/risklevel/?device_platform=webapp&aid=6383&channel=channel_pc_web&publish_video_strategy_type=2&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&support_h265=0&
+23:39:15  [23:39:15] SESSION page-url https://www.douyin.com/aweme/v1/web/query/user/?device_platform=webapp&aid=6383&channel=channel_pc_web&publish_video_strategy_type=2&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&support_h265=0&support_
+23:39:16  [23:39:16] SESSION page-url https://www.douyin.com/aweme/v1/web/im/get/online_feedback/entrance/?device_platform=webapp&aid=6383&channel=673&publish_video_strategy_type=2&app_id=10001&entrance=IM6383-3586&pc_client_type=1&pc_libra_divert=Mac&update
+23:39:17  [23:39:17] SESSION fire postcap → /aweme/v1/web/aweme/post/?device_platform=webapp&aid=6383&channel=channel_pc_web&sec_user_id=MS4wLjA
+23:39:18  [23:39:18] SESSION page-url https://www.douyin.com/aweme/v1/web/aweme/post/?device_platform=webapp&aid=6383&channel=channel_pc_web&sec_user_id=MS4wLjABAAAAep-yaMQkmAPAoo9Nr3IEpA8QSyQnvtJLBiyQH5FThjY&max_cursor=1782652619000&locate_query=false&show_
+23:39:18  [23:39:18] CAP postcap len=0
+23:39:18  [23:39:18] CAP post ok n=0 hasMore=0 cursor=1782652619000 maxCursor=1782652619000
+23:39:18  [23:39:18] CAP post EMPTY body= — paging wall
+23:39:18  [23:39:18] CAP post → hand over to page-native scroll; keep hasMore total=41
+23:39:20  [23:39:20] CAP post scroll-more → page-native lazy paging (no self-issued URL)
+23:39:22  [23:39:22] ENGINE next -> index=2
+23:39:22  [23:39:22] MGR url idx=4 src=redirect age=154s stale
+23:39:22  [23:39:22] MGR acquire idx=4 total=5
+23:39:22  [23:39:22] FEEDCOLL scrollTo idx=2 y=2160.0 items=11
+23:39:22  [23:39:22] DMLOAD id=7708013338211027835 dur=8667
+23:39:22  [23:39:22] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:22  [23:39:22] DANM get id=7708013338211027835 [0-8s] ttwid=127
+23:39:23  [23:39:22] DANM all-segments done id=7708013338211027835 total=134 retry=0
+23:39:23  [23:39:22] DMLOAD done id=7708013338211027835 total=134
+23:39:23  [23:39:22] MGR ready idx=4
+23:39:24  [23:39:23] QUICK panel open (ok) mix=1
+23:39:26  [23:39:26] DMSYNC t=3s due=57 marked=17 items=134 stall=2
+23:39:27  [23:39:26] QUICK select mix id=1656409646504968 aweme=7708013338211027835
+23:39:27  [23:39:27] SIGNER sign path=/aweme/v1/web/series/aweme/ pf=Win32 a_bogus len=168
+23:39:27  [23:39:27] PROFILE GET /aweme/v1/web/series/aweme/ uifid=160
+23:39:27  [23:39:27] NATIVE series/aweme cursor=0 http=200 len=159 body={"aweme_list":null,"fail_reason":"参数不合法","log_pb":{"impr_id"
+23:39:27  [23:39:27] CAP mix ok n=0 mixName=
+23:39:27  [23:39:27] CAP mix empty body={"aweme_list":null,"fail_reason":"参数不合法","log_pb":{"impr_id"
+23:39:28  [23:39:28] SESSION page URL → https://www.douyin.com/collection/1656409646504968 (referer 对齐 myDV u11.F0)
+23:39:28  [23:39:28] SESSION fire mixcap → /aweme/v1/web/mix/aweme/?mix_id=1656409646504968&cursor=0&count=20&source=channel_page
+23:39:29  [23:39:29] SESSION page-url https://www.douyin.com/aweme/v1/web/mix/aweme/?mix_id=1656409646504968&cursor=0&count=20&source=channel_page
+23:39:29  [23:39:29] CAP mixcap len=93
+23:39:29  [23:39:29] CAP mix ok n=0 mixName=
+23:39:29  [23:39:29] CAP mix empty body={"aweme_list":null,"log_pb":{"impr_id":"20261129233928E967B0
+23:39:29  [23:39:29] SESSION page-req len=93 u=https://www.douyin.com/aweme/v1/web/mix/aweme/?mix_id=1656409646504968&cursor=0&count=20&source=channel_page
+23:39:30  [23:39:30] DMSYNC t=7s due=79 marked=37 items=134 stall=1
+23:39:35  [23:39:35] SETTINGS panel open (menu #1)
+23:39:40  [23:39:40] FEED source switch mobile -> web
+23:39:40  [23:39:40] FEEDPOOL pauseAll (live open)
+23:39:40  [23:39:40] ENGINE reset (source switch)
+23:39:40  [23:39:40] SIGNER sign path=/aweme/v1/web/tab/feed/ pf=default a_bogus len=180
+23:39:40  [23:39:40] FEED web GET refresh_index=1 cold=1 bogus_len=180 ttwid=127
+23:39:40  [23:39:40] FEEDCOLL reset view (source switch)
+23:39:44  [23:39:44] FEEDCOLL scrollTo SKIP idx=1 (not laid out / no data)
+23:39:45  [23:39:45] FEED web page refresh_index=1: awemes=2 usable=2 filtered=0 total_seen=2
+23:39:45  [23:39:45] ENGINE merge total=2 index=0 replace=false auto=true redirect=0
+23:39:45  [23:39:45] ENGINE needMore (index=0 count=2)
+23:39:45  [23:39:45] SIGNER sign path=/aweme/v1/web/tab/feed/ pf=default a_bogus len=180
+23:39:45  [23:39:45] FEED web GET refresh_index=2 cold=0 bogus_len=180 ttwid=127
+23:39:45  [23:39:45] MGR evict idx=3
+23:39:45  [23:39:45] MGR evict idx=2
+23:39:45  [23:39:45] MGR evict idx=4
+23:39:45  [23:39:45] FEEDCOLL scrollTo idx=0 y=0.0 items=2
+23:39:45  [23:39:45] DMLOAD id=7708694825494793472 dur=1346880
+23:39:45  [23:39:45] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:45  [23:39:45] DANM get id=7708694825494793472 [0-20s] ttwid=127
+23:39:45  [23:39:45] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:45  [23:39:45] DANM get id=7708694825494793472 [20-40s] ttwid=127
+23:39:46  [23:39:45] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:46  [23:39:45] DANM get id=7708694825494793472 [40-60s] ttwid=127
+23:39:46  [23:39:46] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:46  [23:39:46] DANM get id=7708694825494793472 [60-80s] ttwid=127
+23:39:46  [23:39:46] SESSION page-url https://www.douyin.com/aweme/v1/web/app/installed/?device_platform=webapp&aid=6383&channel=channel_pc_web&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&support_h265=0&support_dash=0&cpu_core_num=4&versi
+23:39:46  [23:39:46] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:46  [23:39:46] DANM get id=7708694825494793472 [80-100s] ttwid=127
+23:39:46  [23:39:46] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:46  [23:39:46] DANM get id=7708694825494793472 [100-120s] ttwid=127
+23:39:46  [23:39:46] FEED web page refresh_index=2: awemes=6 usable=6 filtered=0 total_seen=8
+23:39:47  [23:39:46] ENGINE merge total=8 index=0 replace=false auto=false redirect=0
+23:39:47  [23:39:46] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:47  [23:39:46] DANM get id=7708694825494793472 [120-140s] ttwid=127
+23:39:47  [23:39:47] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:47  [23:39:47] DANM get id=7708694825494793472 [140-160s] ttwid=127
+23:39:47  [23:39:47] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:47  [23:39:47] DANM get id=7708694825494793472 [160-180s] ttwid=127
+23:39:48  [23:39:47] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:48  [23:39:47] DANM get id=7708694825494793472 [180-200s] ttwid=127
+23:39:48  [23:39:48] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:48  [23:39:48] DANM get id=7708694825494793472 [200-220s] ttwid=127
+23:39:48  [23:39:48] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:48  [23:39:48] DANM get id=7708694825494793472 [220-240s] ttwid=127
+23:39:48  [23:39:48] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:49  [23:39:48] DANM get id=7708694825494793472 [240-260s] ttwid=127
+23:39:49  [23:39:48] ENGINE next -> index=1
+23:39:49  [23:39:48] MGR url idx=2 src=static age=2s
+23:39:49  [23:39:48] MGR acquire idx=2 total=3
+23:39:49  [23:39:48] MGR url idx=3 src=static age=2s
+23:39:49  [23:39:48] MGR acquire idx=3 total=4
+23:39:49  [23:39:48] FEEDCOLL scrollTo idx=1 y=1080.0 items=8
+23:39:49  [23:39:48] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:49  [23:39:48] DANM get id=7708694825494793472 [260-280s] ttwid=127
+23:39:49  [23:39:49] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:49  [23:39:49] DANM get id=7708694825494793472 [280-300s] ttwid=127
+23:39:49  [23:39:49] DMLOAD id=7681540915424657573 dur=11134
+23:39:49  [23:39:49] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:49  [23:39:49] DANM get id=7681540915424657573 [0-11s] ttwid=127
+23:39:49  [23:39:49] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:49  [23:39:49] DANM get id=7708694825494793472 [300-320s] ttwid=127
+23:39:49  [23:39:49] DANM all-segments done id=7681540915424657573 total=28 retry=0
+23:39:49  [23:39:49] DMLOAD done id=7681540915424657573 total=28
+23:39:49  [23:39:49] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:50  [23:39:49] DANM get id=7708694825494793472 [320-340s] ttwid=127
+23:39:50  [23:39:49] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:50  [23:39:49] DANM get id=7708694825494793472 [340-360s] ttwid=127
+23:39:50  [23:39:50] MGR ready idx=2
+23:39:50  [23:39:50] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:50  [23:39:50] DANM get id=7708694825494793472 [360-380s] ttwid=127
+23:39:50  [23:39:50] MGR ready idx=3
+23:39:50  [23:39:50] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:50  [23:39:50] DANM get id=7708694825494793472 [380-400s] ttwid=127
+23:39:51  [23:39:50] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:51  [23:39:50] DANM get id=7708694825494793472 [400-420s] ttwid=127
+23:39:51  [23:39:51] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:51  [23:39:51] DANM get id=7708694825494793472 [420-440s] ttwid=127
+23:39:51  [23:39:51] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:51  [23:39:51] DANM get id=7708694825494793472 [440-460s] ttwid=127
+23:39:52  [23:39:51] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:52  [23:39:51] DANM get id=7708694825494793472 [460-480s] ttwid=127
+23:39:52  [23:39:52] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:52  [23:39:52] DANM get id=7708694825494793472 [480-500s] ttwid=127
+23:39:52  [23:39:52] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:52  [23:39:52] DANM get id=7708694825494793472 [500-520s] ttwid=127
+23:39:52  [23:39:52] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:53  [23:39:52] DANM get id=7708694825494793472 [520-540s] ttwid=127
+23:39:53  [23:39:52] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:53  [23:39:52] DANM get id=7708694825494793472 [540-560s] ttwid=127
+23:39:53  [23:39:53] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:53  [23:39:53] DANM get id=7708694825494793472 [560-580s] ttwid=127
+23:39:53  [23:39:53] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:53  [23:39:53] DANM get id=7708694825494793472 [580-600s] ttwid=127
+23:39:54  [23:39:53] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:54  [23:39:53] DANM get id=7708694825494793472 [600-620s] ttwid=127
+23:39:54  [23:39:54] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:54  [23:39:54] DANM get id=7708694825494793472 [620-640s] ttwid=127
+23:39:54  [23:39:54] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:54  [23:39:54] DANM get id=7708694825494793472 [640-660s] ttwid=127
+23:39:54  [23:39:54] ENGINE needMore (index=1 count=8)
+23:39:54  [23:39:54] SIGNER sign path=/aweme/v1/web/tab/feed/ pf=default a_bogus len=180
+23:39:54  [23:39:54] FEED web GET refresh_index=3 cold=0 bogus_len=180 ttwid=127
+23:39:54  [23:39:54] ENGINE next -> index=2
+23:39:54  [23:39:54] MGR url idx=4 src=static age=7s
+23:39:54  [23:39:54] MGR acquire idx=4 total=5
+23:39:54  [23:39:54] FEEDCOLL scrollTo idx=2 y=2160.0 items=8
+23:39:54  [23:39:54] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:55  [23:39:54] DANM get id=7708694825494793472 [660-680s] ttwid=127
+23:39:55  [23:39:54] DMLOAD id=7706477140874661171 dur=599723
+23:39:55  [23:39:54] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:55  [23:39:54] DANM get id=7706477140874661171 [0-20s] ttwid=127
+23:39:55  [23:39:54] MGR ready idx=4
+23:39:55  [23:39:54] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:55  [23:39:54] DANM get id=7708694825494793472 [680-700s] ttwid=127
+23:39:55  [23:39:54] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:55  [23:39:54] DANM get id=7706477140874661171 [20-40s] ttwid=127
+23:39:55  [23:39:55] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:55  [23:39:55] DANM get id=7708694825494793472 [700-720s] ttwid=127
+23:39:55  [23:39:55] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:55  [23:39:55] DANM get id=7706477140874661171 [40-60s] ttwid=127
+23:39:55  [23:39:55] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:55  [23:39:55] DANM get id=7708694825494793472 [720-740s] ttwid=127
+23:39:55  [23:39:55] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:55  [23:39:55] DANM get id=7706477140874661171 [60-80s] ttwid=127
+23:39:56  [23:39:55] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:56  [23:39:55] DANM get id=7708694825494793472 [740-760s] ttwid=127
+23:39:56  [23:39:55] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:56  [23:39:55] DANM get id=7706477140874661171 [80-100s] ttwid=127
+23:39:56  [23:39:55] FEED web page refresh_index=3: awemes=6 usable=6 filtered=0 total_seen=14
+23:39:56  [23:39:55] ENGINE merge total=14 index=2 replace=false auto=false redirect=0
+23:39:56  [23:39:56] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:56  [23:39:56] DANM get id=7708694825494793472 [760-780s] ttwid=127
+23:39:56  [23:39:56] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:56  [23:39:56] DANM get id=7706477140874661171 [100-120s] ttwid=127
+23:39:56  [23:39:56] QUICK panel open (ok) mix=0
+23:39:56  [23:39:56] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:56  [23:39:56] DANM get id=7708694825494793472 [780-800s] ttwid=127
+23:39:56  [23:39:56] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:56  [23:39:56] DANM get id=7706477140874661171 [120-140s] ttwid=127
+23:39:56  [23:39:56] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:56  [23:39:56] DANM get id=7708694825494793472 [800-820s] ttwid=127
+23:39:56  [23:39:56] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:56  [23:39:56] DANM get id=7706477140874661171 [140-160s] ttwid=127
+23:39:57  [23:39:56] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:57  [23:39:56] DANM get id=7708694825494793472 [820-840s] ttwid=127
+23:39:57  [23:39:56] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:57  [23:39:56] DANM get id=7706477140874661171 [160-180s] ttwid=127
+23:39:57  [23:39:57] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:57  [23:39:57] DANM get id=7708694825494793472 [840-860s] ttwid=127
+23:39:57  [23:39:57] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:57  [23:39:57] DANM get id=7706477140874661171 [180-200s] ttwid=127
+23:39:57  [23:39:57] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:57  [23:39:57] DANM get id=7708694825494793472 [860-880s] ttwid=127
+23:39:57  [23:39:57] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:57  [23:39:57] DANM get id=7706477140874661171 [200-220s] ttwid=127
+23:39:57  [23:39:57] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:57  [23:39:57] DANM get id=7708694825494793472 [880-900s] ttwid=127
+23:39:58  [23:39:57] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:58  [23:39:57] DANM get id=7706477140874661171 [220-240s] ttwid=127
+23:39:58  [23:39:57] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:58  [23:39:57] DANM get id=7708694825494793472 [900-920s] ttwid=127
+23:39:58  [23:39:58] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:58  [23:39:58] DANM get id=7706477140874661171 [240-260s] ttwid=127
+23:39:58  [23:39:58] DMSYNC t=3s due=0 marked=2 items=27 stall=5
+23:39:58  [23:39:58] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:58  [23:39:58] DANM get id=7708694825494793472 [920-940s] ttwid=127
+23:39:58  [23:39:58] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:58  [23:39:58] DANM get id=7706477140874661171 [260-280s] ttwid=127
+23:39:58  [23:39:58] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:58  [23:39:58] DANM get id=7708694825494793472 [940-960s] ttwid=127
+23:39:58  [23:39:58] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:58  [23:39:58] DANM get id=7706477140874661171 [280-300s] ttwid=127
+23:39:59  [23:39:58] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:59  [23:39:58] DANM get id=7708694825494793472 [960-980s] ttwid=127
+23:39:59  [23:39:58] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:59  [23:39:58] DANM get id=7706477140874661171 [300-320s] ttwid=127
+23:39:59  [23:39:59] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:59  [23:39:59] DANM get id=7708694825494793472 [980-1000s] ttwid=127
+23:39:59  [23:39:59] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:59  [23:39:59] DANM get id=7706477140874661171 [320-340s] ttwid=127
+23:39:59  [23:39:59] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:59  [23:39:59] DANM get id=7708694825494793472 [1000-1020s] ttwid=127
+23:39:59  [23:39:59] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:59  [23:39:59] DANM get id=7706477140874661171 [340-360s] ttwid=127
+23:39:59  [23:39:59] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:59  [23:39:59] DANM get id=7708694825494793472 [1020-1040s] ttwid=127
+23:39:59  [23:39:59] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:39:59  [23:39:59] DANM get id=7706477140874661171 [360-380s] ttwid=127
+23:40:00  [23:39:59] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:00  [23:39:59] DANM get id=7708694825494793472 [1040-1060s] ttwid=127
+23:40:00  [23:39:59] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:00  [23:39:59] DANM get id=7706477140874661171 [380-400s] ttwid=127
+23:40:00  [23:40:00] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:00  [23:40:00] DANM get id=7708694825494793472 [1060-1080s] ttwid=127
+23:40:00  [23:40:00] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:00  [23:40:00] DANM get id=7706477140874661171 [400-420s] ttwid=127
+23:40:00  [23:40:00] SESSION idle teardown (30s) total=4
+23:40:00  [23:40:00] QUICK select home sec=MS4wLjABAAAAwfqNEsI1prviTkFfiMly68Fo1uwJtpKifxwO1m8VHQw
+23:40:00  [23:40:00] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:00  [23:40:00] DANM get id=7708694825494793472 [1080-1100s] ttwid=127
+23:40:00  [23:40:00] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:00  [23:40:00] DANM get id=7706477140874661171 [420-440s] ttwid=127
+23:40:00  [23:40:00] ROOT profile open → MS4wLjABAAAAwfqN... (数据由 DYProfileScreen.onAppear 发起)
+23:40:00  [23:40:00] SESSION webview attached (hidden, non-interactive) for real layout
+23:40:01  [23:40:00] SESSION boot → https://www.douyin.com/user/MS4wLjABAAAAwfqNEsI1prviTkFfiMly68Fo
+23:40:01  [23:40:00] SIGNER sign path=/aweme/v1/web/aweme/post/ pf=Win32 a_bogus len=168
+23:40:01  [23:40:00] PROFILE GET /aweme/v1/web/aweme/post/ uifid=160
+23:40:01  [23:40:00] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:01  [23:40:00] DANM get id=7708694825494793472 [1100-1120s] ttwid=127
+23:40:01  [23:40:00] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:01  [23:40:00] DANM get id=7706477140874661171 [440-460s] ttwid=127
+23:40:01  [23:40:00] NATIVE post cursor=0 http=200 len=0 body=
+23:40:01  [23:40:01] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:01  [23:40:01] DANM get id=7708694825494793472 [1120-1140s] ttwid=127
+23:40:01  [23:40:01] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:01  [23:40:01] DANM get id=7706477140874661171 [460-480s] ttwid=127
+23:40:01  [23:40:01] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:01  [23:40:01] DANM get id=7708694825494793472 [1140-1160s] ttwid=127
+23:40:01  [23:40:01] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:01  [23:40:01] DANM get id=7706477140874661171 [480-500s] ttwid=127
+23:40:01  [23:40:01] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:01  [23:40:01] DANM get id=7708694825494793472 [1160-1180s] ttwid=127
+23:40:01  [23:40:01] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:01  [23:40:01] DANM get id=7706477140874661171 [500-520s] ttwid=127
+23:40:02  [23:40:01] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:02  [23:40:01] DANM get id=7708694825494793472 [1180-1200s] ttwid=127
+23:40:02  [23:40:01] SESSION[p1] hooked=0 → evaluateJavaScript 补装 hook
+23:40:02  [23:40:01] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:02  [23:40:01] DANM get id=7706477140874661171 [520-540s] ttwid=127
+23:40:02  [23:40:01] DMSYNC t=7s due=0 marked=4 items=42 stall=0
+23:40:02  [23:40:02] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:02  [23:40:02] DANM get id=7708694825494793472 [1200-1220s] ttwid=127
+23:40:02  [23:40:02] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:02  [23:40:02] DANM get id=7706477140874661171 [540-560s] ttwid=127
+23:40:02  [23:40:02] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:02  [23:40:02] DANM get id=7708694825494793472 [1220-1240s] ttwid=127
+23:40:02  [23:40:02] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:02  [23:40:02] DANM get id=7706477140874661171 [560-580s] ttwid=127
+23:40:02  [23:40:02] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:02  [23:40:02] DANM get id=7708694825494793472 [1240-1260s] ttwid=127
+23:40:02  [23:40:02] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:02  [23:40:02] DANM get id=7706477140874661171 [580-599s] ttwid=127
+23:40:03  [23:40:02] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:03  [23:40:02] DANM get id=7708694825494793472 [1260-1280s] ttwid=127
+23:40:03  [23:40:02] DANM all-segments done id=7706477140874661171 total=46 retry=0
+23:40:03  [23:40:02] DMLOAD done id=7706477140874661171 total=46
+23:40:03  [23:40:03] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:03  [23:40:03] DANM get id=7708694825494793472 [1280-1300s] ttwid=127
+23:40:03  [23:40:03] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:03  [23:40:03] DANM get id=7708694825494793472 [1300-1320s] ttwid=127
+23:40:03  [23:40:03] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:03  [23:40:03] DANM get id=7708694825494793472 [1320-1340s] ttwid=127
+23:40:04  [23:40:03] SESSION ready (stable hook #2, +3.0s) → 队列 3 条待发
+23:40:04  [23:40:03] SESSION page URL → https://www.douyin.com/user/MS4wLjABAAAAwfqNEsI1prviTkFfiMly68Fo1uwJtpKifxwO1m8VHQw (referer 对齐 myDV u11.F0)
+23:40:04  [23:40:03] SESSION fire profcap → /aweme/v1/web/user/profile/other/?device_platform=webapp&aid=6383&channel=channel_pc_web&sec_user_id
+23:40:04  [23:40:03] SESSION fire postcap → /aweme/v1/web/aweme/post/?device_platform=webapp&aid=6383&channel=channel_pc_web&sec_user_id=MS4wLjA
+23:40:04  [23:40:03] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:04  [23:40:03] DANM get id=7708694825494793472 [1340-1346s] ttwid=127
+23:40:04  [23:40:04] DANM all-segments done id=7708694825494793472 total=1 retry=0
+23:40:04  [23:40:04] DMLOAD done id=7708694825494793472 total=1
+23:40:05  [23:40:04] SESSION page-url https://www.douyin.com/aweme/v1/web/user/profile/other/?device_platform=webapp&aid=6383&channel=channel_pc_web&sec_user_id=MS4wLjABAAAAwfqNEsI1prviTkFfiMly68Fo1uwJtpKifxwO1m8VHQw&publish_video_strategy_type=2&source=chan
+23:40:05  [23:40:04] SESSION page-url https://www.douyin.com/aweme/v1/web/aweme/post/?device_platform=webapp&aid=6383&channel=channel_pc_web&sec_user_id=MS4wLjABAAAAwfqNEsI1prviTkFfiMly68Fo1uwJtpKifxwO1m8VHQw&count=100&max_cursor=0&locate_item_id=&locate_que
+23:40:05  [23:40:04] SESSION page-url https://www.douyin.com/aweme/v1/web/social/count?device_platform=webapp&aid=6383&channel=channel_pc_web&source=6&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&support_h265=0&support_dash=0&cpu_core_num=
+23:40:05  [23:40:04] SESSION page-url https://www.douyin.com/aweme/v1/web/emoji/list?device_platform=webapp&aid=6383&channel=channel_pc_web&publish_video_strategy_type=2&need_all=true&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&support_h2
+23:40:05  [23:40:04] PAGE POST URL[0]=https://www.douyin.com/aweme/v1/web/aweme/post/?device_platform=webapp&aid=6383&channel=channel_pc_w
+23:40:05  [23:40:04] PAGE POST URL[1]=eb&sec_user_id=MS4wLjABAAAAwfqNEsI1prviTkFfiMly68Fo1uwJtpKifxwO1m8VHQw&max_cursor=0&locate_query=fal
+23:40:05  [23:40:04] PAGE POST URL[2]=se&show_live_replay_strategy=1&need_time_list=1&time_list_query=0&whale_cut_token=&cut_version=1&cou
+23:40:05  [23:40:04] PAGE POST URL[3]=nt=18&publish_video_strategy_type=2&from_user_page=1&update_version_code=170400&pc_client_type=1&pc_
+23:40:05  [23:40:04] PAGE POST URL[4]=libra_divert=Mac&support_h265=0&support_dash=0&cpu_core_num=4&version_code=290100&version_name=29.1.
+23:40:05  [23:40:04] PAGE POST URL[5]=0&cookie_enabled=true&screen_width=1920&screen_height=1080&browser_language=zh-CN&browser_platform=M
+23:40:05  [23:40:04] PAGE POST URL[6]=acIntel&browser_name=WebKit&browser_version=605.1.15&browser_online=true&engine_name=WebKit&engine_v
+23:40:05  [23:40:04] PAGE POST URL[7]=ersion=605.1.15&os_name=Mac+OS&os_version=10.15.7&device_memory=&platform=PC&webid=77095139309521321
+23:40:05  [23:40:04] PAGE POST URL[8]=30&uifid=345cfe00e97530433c091849566232757dfe3c107e9002aabfe9f3224b4e5347588b2c0ae903eff1332f7d0b8fb
+23:40:05  [23:40:04] PAGE POST URL[9]=b734761bff20526df0e54a1220c39e4ef53f11103baaaf3a357dea4d96e2558e1d19bf79ca57091e4596a19e4f0ea4890ead
+23:40:05  [23:40:04] PAGE POST URL[10]=130f5091767bde89a8a77b633ba981990762f43f311cc3ba764651e191057e8ec199fbdd7bc4fe1c89852c7cc7441e7ce33a
+23:40:05  [23:40:04] PAGE POST URL[11]=b40f94a4e6c2fbedc18a85aaf1f1d&verifyFp=verify_mwm79xfj_Bam2nTS8_v97J_4u3t_9fkO_REd03UTcRSY4&fp=verif
+23:40:05  [23:40:04] SESSION page-url https://www.douyin.com/aweme/v1/web/seo/inner/link/?device_platform=webapp&aid=6383&channel=channel_pc_web&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&support_h265=0&support_dash=0&cpu_core_num=4&vers
+23:40:05  [23:40:04] SESSION page-url https://www.douyin.com/aweme/v1/web/user/profile/other/?device_platform=webapp&aid=6383&channel=channel_pc_web&publish_video_strategy_type=2&source=channel_pc_web&sec_user_id=MS4wLjABAAAAwfqNEsI1prviTkFfiMly68Fo1uwJtpKif
+23:40:05  [23:40:04] SESSION page-url https://www.douyin.com/aweme/v1/web/solution/resource/list/?spot_keys=7359502129541449780_douyin_pc_tab&app_id=6383&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&support_h265=0&support_dash=0&cpu_core_n
+23:40:05  [23:40:04] SESSION page-url https://www.douyin.com/aweme/v1/web/page/turn/offline?device_platform=webapp&aid=6383&channel=channel_pc_web&pc_client_type=1&pc_libra_divert=Mac&update_version_code=170400&support_h265=0&support_dash=0&version_code=1704
+23:40:05  [23:40:04] SESSION page-req len=10378 u=https://www.douyin.com/aweme/v1/web/user/profile/other/?device_platform=webapp&aid=6383&channel=channel_pc_web&sec_user_
+23:40:05  [23:40:04] CAP profile ok nick=阿和看影 fans=461076 works=219
+23:40:05  [23:40:04] CAP profcap len=10378
+23:40:05  [23:40:04] CAP profile ok nick=阿和看影 fans=461076 works=219
+23:40:06  [23:40:05] SESSION page-url https://www.douyin.com/aweme/v1/web/get/user/settings/?device_platform=webapp&aid=6383&channel=channel_pc_web&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&support_h265=0&support_dash=0&cpu_core_num=4&v
+23:40:06  [23:40:05] NATIVE POST URL[0]=https://www.douyin.com/aweme/v1/web/aweme/post/?device_platform=webapp&aid=6383&channel=channel_pc_w
+23:40:06  [23:40:05] NATIVE POST URL[1]=eb&sec_user_id=MS4wLjABAAAAwfqNEsI1prviTkFfiMly68Fo1uwJtpKifxwO1m8VHQw&count=100&max_cursor=0&locate
+23:40:06  [23:40:05] NATIVE POST URL[2]=_item_id=&locate_query=false&show_live_replay_strategy=1&need_time_list=1&time_list_query=0&whale_cu
+23:40:06  [23:40:05] NATIVE POST URL[3]=t_token=&cut_version=1&publish_video_strategy_type=2&from_user_page=1&version_code=290100&version_na
+23:40:06  [23:40:05] NATIVE POST URL[4]=me=29.1.0&verifyFp=verify_mwm79xfj_Bam2nTS8_v97J_4u3t_9fkO_REd03UTcRSY4&fp=verify_mwm79xfj_Bam2nTS8_
+23:40:06  [23:40:05] NATIVE POST URL[5]=v97J_4u3t_9fkO_REd03UTcRSY4&msToken=p1zM57F1ZxeBn_BCrxeEAQdC4W3q0hTz1EEBELH38T2gCxOyD346QzHJUr5fjroH
+23:40:06  [23:40:05] NATIVE POST URL[6]=e0XIxOjTqIQ-Sr6bLaezaRe1JMozp6ggfet7qqE6rGD4AJos8aUsAmW2Xpay38rfqLxrLc-zGWE41xOd6POQYzegnpYFyEYrMnCd
+23:40:06  [23:40:05] NATIVE POST URL[7]=MotlsydYayYb0B0jNA%3D%3D&a_bogus=Q7l5XqyLmx8fFdKGYKnGHSHUwKjArTSypBTQSzePexF-LZeOC8PtmncXJxzf4zKRHWB
+23:40:06  [23:40:05] NATIVE POST URL[8]=0wK3HLnelYEdcqtXhp9HpwmkfuEGjvUA5ISXoMqNIb0JQDqbpeu8Fowsr0RTqa%2F5JilJ6ZUtHgfdAhNdD%2FQ5eS%2FKFQ5uBM
+23:40:06  [23:40:05] NATIVE POST URL[9]=pxWkMzcx9s6ZKuIxpZwi%2Fsg9fj9m-oDstm%3D
+23:40:06  [23:40:05] SESSION page-req len=141459 u=https://www.douyin.com/aweme/v1/web/aweme/post/?device_platform=webapp&aid=6383&channel=channel_pc_web&sec_user_id=MS4wLjABAAAAwfqNEsI1prviTkFfiMly68Fo1uwJtpKifxwO1m8VHQw&count=100&max_cursor=0&locate_item_id=&locate_query=false&show_live_replay_strategy=1&need_time_list=1&time_list_query=0&whale_cu
+23:40:06  [23:40:05] CAP post TIME LIST ["2026·11","2026·10","2026·09","2026·08","2026·07","2026·06","2026·05","2026·04","2026·03","2026·02","2026·01","2025·12","2025·11","2025·10","2025·07","2025·06","2025·05","2025·04","2025·03","2024·12","2024·09","2024·08","2024·07","2024·06","2024·04","2024·03","2023·09","2023·04"]
+23:40:06  [23:40:05] CAP post ok n=41 hasMore=1 cursor=1787906774000 maxCursor=1787906774000
+23:40:06  [23:40:05] CAP works accumulated +41 → 41 hasMore=1
+23:40:06  [23:40:06] CAP postcap len=4465341
+23:40:06  [23:40:06] CAP post ok n=41 hasMore=1 cursor=1787906774000 maxCursor=1787906774000
+23:40:06  [23:40:06] SESSION page-req len=11553 u=https://www.douyin.com/aweme/v1/web/user/profile/other/?device_platform=webapp&aid=6383&channel=channel_pc_web&publish_v
+23:40:06  [23:40:06] CAP profile ok nick=阿和看影 fans=461076 works=219
+23:40:07  [23:40:06] DMSYNC t=11s due=0 marked=4 items=46 stall=16
+23:40:10  [23:40:09] SESSION page-url https://www.douyin.com/aweme/v1/web/hot/search/list/?device_platform=webapp&aid=6383&channel=channel_pc_web&detail_list=1&source=6&main_billboard_count=5&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&su
+23:40:10  [23:40:09] SESSION page-url https://www.douyin.com/aweme/v1/web/external/notification/?device_platform=webapp&aid=6383&channel=channel_pc_web&os=1&client_type=1&scene=admin_pc_push&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&sup
+23:40:10  [23:40:09] SESSION page-url https://www.douyin.com/aweme/v1/web/get/user/risklevel/?device_platform=webapp&aid=6383&channel=channel_pc_web&publish_video_strategy_type=2&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&support_h265=0&
+23:40:10  [23:40:09] SESSION page-url https://www.douyin.com/aweme/v1/web/query/user/?device_platform=webapp&aid=6383&channel=channel_pc_web&publish_video_strategy_type=2&update_version_code=170400&pc_client_type=1&pc_libra_divert=Mac&support_h265=0&support_
+23:40:10  [23:40:10] ENGINE next -> index=3
+23:40:11  [23:40:10] MGR evict idx=0
+23:40:11  [23:40:10] MGR url idx=5 src=static age=23s
+23:40:11  [23:40:10] MGR acquire idx=5 total=5
+23:40:11  [23:40:10] FEEDCOLL scrollTo idx=3 y=3240.0 items=14
+23:40:11  [23:40:10] SESSION page-url https://www.douyin.com/aweme/v1/web/im/get/online_feedback/entrance/?device_platform=webapp&aid=6383&channel=673&publish_video_strategy_type=2&app_id=10001&entrance=IM6383-3586&pc_client_type=1&pc_libra_divert=Mac&update
+23:40:11  [23:40:10] FEEDCOLL scrollTo idx=3 y=3240.0 items=14
+23:40:11  [23:40:10] DMSYNC t=15s due=0 marked=5 items=46 stall=14
+23:40:11  [23:40:11] DMLOAD id=7689647049284832522 dur=1798877
+23:40:11  [23:40:11] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:11  [23:40:11] DANM get id=7689647049284832522 [0-20s] ttwid=127
+23:40:11  [23:40:11] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:11  [23:40:11] DANM get id=7689647049284832522 [20-40s] ttwid=127
+23:40:11  [23:40:11] MGR ready idx=5
+23:40:11  [23:40:11] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:11  [23:40:11] DANM get id=7689647049284832522 [40-60s] ttwid=127
+23:40:12  [23:40:11] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:12  [23:40:11] DANM get id=7689647049284832522 [60-80s] ttwid=127
+23:40:12  [23:40:12] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:12  [23:40:12] DANM get id=7689647049284832522 [80-100s] ttwid=127
+23:40:12  [23:40:12] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:12  [23:40:12] DANM get id=7689647049284832522 [100-120s] ttwid=127
+23:40:13  [23:40:12] ENGINE next -> index=4
+23:40:13  [23:40:12] MGR evict idx=1
+23:40:13  [23:40:12] MGR url idx=6 src=static age=26s
+23:40:13  [23:40:12] MGR acquire idx=6 total=5
+23:40:13  [23:40:12] FEEDCOLL scrollTo idx=4 y=4320.0 items=14
+23:40:13  [23:40:12] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:13  [23:40:12] DANM get id=7689647049284832522 [120-140s] ttwid=127
+23:40:13  [23:40:12] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:13  [23:40:12] DANM get id=7689647049284832522 [140-160s] ttwid=127
+23:40:13  [23:40:12] DMLOAD id=7713440585176597681 dur=6267
+23:40:13  [23:40:13] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:13  [23:40:13] DANM get id=7713440585176597681 [0-6s] ttwid=127
+23:40:13  [23:40:13] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:13  [23:40:13] DANM get id=7689647049284832522 [160-180s] ttwid=127
+23:40:13  [23:40:13] DANM all-segments done id=7713440585176597681 total=12 retry=0
+23:40:13  [23:40:13] DMLOAD done id=7713440585176597681 total=12
+23:40:13  [23:40:13] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:14  [23:40:13] DANM get id=7689647049284832522 [180-200s] ttwid=127
+23:40:14  [23:40:13] MGR ready idx=6
+23:40:14  [23:40:13] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:14  [23:40:13] DANM get id=7689647049284832522 [200-220s] ttwid=127
+23:40:14  [23:40:14] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:14  [23:40:14] DANM get id=7689647049284832522 [220-240s] ttwid=127
+23:40:14  [23:40:14] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:14  [23:40:14] DANM get id=7689647049284832522 [240-260s] ttwid=127
+23:40:14  [23:40:14] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:15  [23:40:14] DANM get id=7689647049284832522 [260-280s] ttwid=127
+23:40:15  [23:40:14] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:15  [23:40:14] DANM get id=7689647049284832522 [280-300s] ttwid=127
+23:40:15  [23:40:15] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:15  [23:40:15] DANM get id=7689647049284832522 [300-320s] ttwid=127
+23:40:15  [23:40:15] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:15  [23:40:15] DANM get id=7689647049284832522 [320-340s] ttwid=127
+23:40:15  [23:40:15] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:16  [23:40:15] DANM get id=7689647049284832522 [340-360s] ttwid=127
+23:40:16  [23:40:15] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:16  [23:40:15] DANM get id=7689647049284832522 [360-380s] ttwid=127
+23:40:16  [23:40:16] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:16  [23:40:16] DANM get id=7689647049284832522 [380-400s] ttwid=127
+23:40:16  [23:40:16] ENGINE next -> index=5
+23:40:16  [23:40:16] MGR evict idx=2
+23:40:16  [23:40:16] MGR url idx=7 src=static age=29s
+23:40:16  [23:40:16] MGR acquire idx=7 total=5
+23:40:16  [23:40:16] FEEDCOLL scrollTo idx=5 y=5400.0 items=14
+23:40:16  [23:40:16] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:16  [23:40:16] DANM get id=7689647049284832522 [400-420s] ttwid=127
+23:40:16  [23:40:16] DMLOAD id=7707290409818393865 dur=669600
+23:40:17  [23:40:16] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:17  [23:40:16] DANM get id=7707290409818393865 [0-20s] ttwid=127
+23:40:17  [23:40:16] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:17  [23:40:16] DANM get id=7689647049284832522 [420-440s] ttwid=127
+23:40:17  [23:40:17] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:17  [23:40:17] DANM get id=7707290409818393865 [20-40s] ttwid=127
+23:40:17  [23:40:17] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:17  [23:40:17] DANM get id=7689647049284832522 [440-460s] ttwid=127
+23:40:17  [23:40:17] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:17  [23:40:17] DANM get id=7707290409818393865 [40-60s] ttwid=127
+23:40:17  [23:40:17] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:17  [23:40:17] DANM get id=7689647049284832522 [460-480s] ttwid=127
+23:40:17  [23:40:17] MGR ready idx=7
+23:40:18  [23:40:17] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:18  [23:40:17] DANM get id=7707290409818393865 [60-80s] ttwid=127
+23:40:18  [23:40:17] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:18  [23:40:17] DANM get id=7689647049284832522 [480-500s] ttwid=127
+23:40:18  [23:40:18] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:18  [23:40:18] DANM get id=7707290409818393865 [80-100s] ttwid=127
+23:40:18  [23:40:18] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:18  [23:40:18] DANM get id=7689647049284832522 [500-520s] ttwid=127
+23:40:18  [23:40:18] QUICK panel open (ok) mix=1
+23:40:18  [23:40:18] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:18  [23:40:18] DANM get id=7689647049284832522 [520-540s] ttwid=127
+23:40:18  [23:40:18] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:18  [23:40:18] DANM get id=7707290409818393865 [100-120s] ttwid=127
+23:40:18  [23:40:18] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:18  [23:40:18] DANM get id=7689647049284832522 [540-560s] ttwid=127
+23:40:19  [23:40:18] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:19  [23:40:18] DANM get id=7707290409818393865 [120-140s] ttwid=127
+23:40:19  [23:40:18] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:19  [23:40:18] DANM get id=7689647049284832522 [560-580s] ttwid=127
+23:40:19  [23:40:19] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:19  [23:40:19] DANM get id=7707290409818393865 [140-160s] ttwid=127
+23:40:19  [23:40:19] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:19  [23:40:19] DANM get id=7689647049284832522 [580-600s] ttwid=127
+23:40:19  [23:40:19] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:19  [23:40:19] DANM get id=7707290409818393865 [160-180s] ttwid=127
+23:40:19  [23:40:19] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:19  [23:40:19] DANM get id=7689647049284832522 [600-620s] ttwid=127
+23:40:19  [23:40:19] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:20  [23:40:19] DANM get id=7707290409818393865 [180-200s] ttwid=127
+23:40:20  [23:40:19] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:20  [23:40:19] DANM get id=7689647049284832522 [620-640s] ttwid=127
+23:40:20  [23:40:19] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:20  [23:40:19] DANM get id=7689647049284832522 [640-660s] ttwid=127
+23:40:20  [23:40:19] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:20  [23:40:19] DANM get id=7707290409818393865 [200-220s] ttwid=127
+23:40:20  [23:40:20] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:20  [23:40:20] DANM get id=7689647049284832522 [660-680s] ttwid=127
+23:40:20  [23:40:20] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:20  [23:40:20] DANM get id=7707290409818393865 [220-240s] ttwid=127
+23:40:20  [23:40:20] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:20  [23:40:20] DANM get id=7689647049284832522 [680-700s] ttwid=127
+23:40:20  [23:40:20] QUICK select mix id=7702234117978474538 aweme=7707290409818393865
+23:40:20  [23:40:20] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:20  [23:40:20] DANM get id=7707290409818393865 [240-260s] ttwid=127
+23:40:20  [23:40:20] DMSYNC t=3s due=0 marked=9 items=715 stall=0
+23:40:21  [23:40:20] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:21  [23:40:20] DANM get id=7689647049284832522 [700-720s] ttwid=127
+23:40:21  [23:40:20] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:21  [23:40:20] DANM get id=7707290409818393865 [260-280s] ttwid=127
+23:40:21  [23:40:20] SIGNER sign path=/aweme/v1/web/series/aweme/ pf=Win32 a_bogus len=168
+23:40:21  [23:40:20] PROFILE GET /aweme/v1/web/series/aweme/ uifid=160
+23:40:21  [23:40:20] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:21  [23:40:20] DANM get id=7689647049284832522 [720-740s] ttwid=127
+23:40:21  [23:40:20] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:21  [23:40:20] DANM get id=7707290409818393865 [280-300s] ttwid=127
+23:40:21  [23:40:21] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:21  [23:40:21] DANM get id=7689647049284832522 [740-760s] ttwid=127
+23:40:21  [23:40:21] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:21  [23:40:21] DANM get id=7707290409818393865 [300-320s] ttwid=127
+23:40:21  [23:40:21] NATIVE series/aweme cursor=0 http=200 len=1161710 body={"aweme_list":[{"activity_video_type":-1,"ai_follow_images":
+23:40:21  [23:40:21] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:21  [23:40:21] DANM get id=7689647049284832522 [760-780s] ttwid=127
+23:40:21  [23:40:21] CAP mix ok n=10 mixName=
+23:40:21  [23:40:21] MIXCAP focus anchor=7707290409818393 hit=true n=10
+23:40:21  [23:40:21] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:21  [23:40:21] DANM get id=7707290409818393865 [320-340s] ttwid=127
+23:40:22  [23:40:21] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:22  [23:40:21] DANM get id=7689647049284832522 [780-800s] ttwid=127
+23:40:22  [23:40:21] SESSION page URL → https://www.douyin.com/collection/7702234117978474538 (referer 对齐 myDV u11.F0)
+23:40:22  [23:40:21] SESSION fire mixcap → /aweme/v1/web/mix/aweme/?mix_id=7702234117978474538&cursor=0&count=20&source=channel_page
+23:40:22  [23:40:21] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:22  [23:40:21] DANM get id=7707290409818393865 [340-360s] ttwid=127
+23:40:22  [23:40:21] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:22  [23:40:21] DANM get id=7689647049284832522 [800-820s] ttwid=127
+23:40:22  [23:40:22] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:22  [23:40:22] DANM get id=7707290409818393865 [360-380s] ttwid=127
+23:40:22  [23:40:22] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:22  [23:40:22] DANM get id=7689647049284832522 [820-840s] ttwid=127
+23:40:22  [23:40:22] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:22  [23:40:22] DANM get id=7707290409818393865 [380-400s] ttwid=127
+23:40:22  [23:40:22] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:22  [23:40:22] DANM get id=7689647049284832522 [840-860s] ttwid=127
+23:40:23  [23:40:22] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:23  [23:40:22] DANM get id=7707290409818393865 [400-420s] ttwid=127
+23:40:23  [23:40:22] SESSION page-url https://www.douyin.com/aweme/v1/web/mix/aweme/?mix_id=7702234117978474538&cursor=0&count=20&source=channel_page&verifyFp=verify_mwm79xfj_Bam2nTS8_v97J_4u3t_9fkO_REd03UTcRSY4&fp=verify_mwm79xfj_Bam2nTS8_v97J_4u3t_9fkO_REd
+23:40:23  [23:40:22] SESSION page-req len=52802 u=https://www.douyin.com/aweme/v1/web/mix/aweme/?mix_id=7702234117978474538&cursor=0&count=20&source=channel_page&verifyFp
+23:40:23  [23:40:22] CAP mixcap len=535971
+23:40:23  [23:40:22] CAP mix ok n=10 mixName=
+23:40:23  [23:40:22] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:23  [23:40:22] DANM get id=7689647049284832522 [860-880s] ttwid=127
+23:40:23  [23:40:22] MIXCAP focus anchor=7707290409818393 hit=true n=10
+23:40:23  [23:40:23] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:23  [23:40:23] DANM get id=7707290409818393865 [420-440s] ttwid=127
+23:40:23  [23:40:23] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:23  [23:40:23] DANM get id=7689647049284832522 [880-900s] ttwid=127
+23:40:23  [23:40:23] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:23  [23:40:23] DANM get id=7707290409818393865 [440-460s] ttwid=127
+23:40:23  [23:40:23] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:23  [23:40:23] DANM get id=7689647049284832522 [900-920s] ttwid=127
+23:40:23  [23:40:23] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:23  [23:40:23] DANM get id=7707290409818393865 [460-480s] ttwid=127
+23:40:23  [23:40:23] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:23  [23:40:23] DANM get id=7689647049284832522 [920-940s] ttwid=127
+23:40:24  [23:40:23] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:24  [23:40:23] DANM get id=7707290409818393865 [480-500s] ttwid=127
+23:40:24  [23:40:23] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:24  [23:40:23] DANM get id=7689647049284832522 [940-960s] ttwid=127
+23:40:24  [23:40:24] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:24  [23:40:24] DANM get id=7707290409818393865 [500-520s] ttwid=127
+23:40:24  [23:40:24] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:24  [23:40:24] DANM get id=7689647049284832522 [960-980s] ttwid=127
+23:40:24  [23:40:24] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:24  [23:40:24] DANM get id=7707290409818393865 [520-540s] ttwid=127
+23:40:24  [23:40:24] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:24  [23:40:24] DANM get id=7689647049284832522 [980-1000s] ttwid=127
+23:40:24  [23:40:24] DMSYNC t=7s due=0 marked=13 items=1056 stall=1
+23:40:24  [23:40:24] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:24  [23:40:24] DANM get id=7707290409818393865 [540-560s] ttwid=127
+23:40:24  [23:40:24] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:24  [23:40:24] DANM get id=7689647049284832522 [1000-1020s] ttwid=127
+23:40:25  [23:40:24] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:25  [23:40:24] DANM get id=7689647049284832522 [1020-1040s] ttwid=127
+23:40:25  [23:40:24] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:25  [23:40:24] DANM get id=7707290409818393865 [560-580s] ttwid=127
+23:40:25  [23:40:25] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:25  [23:40:25] DANM get id=7689647049284832522 [1040-1060s] ttwid=127
+23:40:25  [23:40:25] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:25  [23:40:25] DANM get id=7707290409818393865 [580-600s] ttwid=127
+23:40:25  [23:40:25] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:25  [23:40:25] DANM get id=7689647049284832522 [1060-1080s] ttwid=127
+23:40:25  [23:40:25] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:25  [23:40:25] DANM get id=7707290409818393865 [600-620s] ttwid=127
+23:40:25  [23:40:25] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:26  [23:40:25] DANM get id=7689647049284832522 [1080-1100s] ttwid=127
+23:40:26  [23:40:25] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:26  [23:40:25] DANM get id=7707290409818393865 [620-640s] ttwid=127
+23:40:26  [23:40:25] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:26  [23:40:25] DANM get id=7689647049284832522 [1100-1120s] ttwid=127
+23:40:26  [23:40:26] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:26  [23:40:26] DANM get id=7707290409818393865 [640-660s] ttwid=127
+23:40:26  [23:40:26] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:26  [23:40:26] DANM get id=7689647049284832522 [1120-1140s] ttwid=127
+23:40:26  [23:40:26] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:26  [23:40:26] DANM get id=7707290409818393865 [660-669s] ttwid=127
+23:40:26  [23:40:26] SETTINGS panel open (menu #1)
+23:40:26  [23:40:26] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:26  [23:40:26] DANM get id=7689647049284832522 [1140-1160s] ttwid=127
+23:40:26  [23:40:26] DANM all-segments done id=7707290409818393865 total=1188 retry=0
+23:40:26  [23:40:26] DMLOAD done id=7707290409818393865 total=1188
+23:40:27  [23:40:26] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:27  [23:40:26] DANM get id=7689647049284832522 [1160-1180s] ttwid=127
+23:40:27  [23:40:27] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:27  [23:40:27] DANM get id=7689647049284832522 [1180-1200s] ttwid=127
+23:40:27  [23:40:27] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:27  [23:40:27] DANM get id=7689647049284832522 [1200-1220s] ttwid=127
+23:40:27  [23:40:27] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:27  [23:40:27] DANM get id=7689647049284832522 [1220-1240s] ttwid=127
+23:40:29  [23:40:28] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:29  [23:40:28] DANM get id=7689647049284832522 [1240-1260s] ttwid=127
+23:40:29  [23:40:29] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:29  [23:40:29] DANM get id=7689647049284832522 [1260-1280s] ttwid=127
+23:40:29  [23:40:29] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:29  [23:40:29] DANM get id=7689647049284832522 [1280-1300s] ttwid=127
+23:40:30  [23:40:30] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:30  [23:40:30] DANM get id=7689647049284832522 [1300-1320s] ttwid=127
+23:40:30  [23:40:30] SETTINGS panel auto-hide (3s idle)
+23:40:30  [23:40:30] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:30  [23:40:30] DANM get id=7689647049284832522 [1320-1340s] ttwid=127
+23:40:31  [23:40:30] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:31  [23:40:30] DANM get id=7689647049284832522 [1340-1360s] ttwid=127
+23:40:31  [23:40:31] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:31  [23:40:31] DANM get id=7689647049284832522 [1360-1380s] ttwid=127
+23:40:32  [23:40:31] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:32  [23:40:31] DANM get id=7689647049284832522 [1380-1400s] ttwid=127
+23:40:32  [23:40:32] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:32  [23:40:32] DANM get id=7689647049284832522 [1400-1420s] ttwid=127
+23:40:32  [23:40:32] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:33  [23:40:32] DANM get id=7689647049284832522 [1420-1440s] ttwid=127
+23:40:33  [23:40:32] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:33  [23:40:32] DANM get id=7689647049284832522 [1440-1460s] ttwid=127
+23:40:33  [23:40:33] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:33  [23:40:33] DANM get id=7689647049284832522 [1460-1480s] ttwid=127
+23:40:34  [23:40:33] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:34  [23:40:33] DANM get id=7689647049284832522 [1480-1500s] ttwid=127
+23:40:34  [23:40:34] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:34  [23:40:34] DANM get id=7689647049284832522 [1500-1520s] ttwid=127
+23:40:34  [23:40:34] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:35  [23:40:34] DANM get id=7689647049284832522 [1520-1540s] ttwid=127
+23:40:35  [23:40:35] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:35  [23:40:35] DANM get id=7689647049284832522 [1540-1560s] ttwid=127
+23:40:35  [23:40:35] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:35  [23:40:35] DANM get id=7689647049284832522 [1560-1580s] ttwid=127
+23:40:36  [23:40:35] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:36  [23:40:35] DANM get id=7689647049284832522 [1580-1600s] ttwid=127
+23:40:36  [23:40:36] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:36  [23:40:36] DANM get id=7689647049284832522 [1600-1620s] ttwid=127
+23:40:36  [23:40:36] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:37  [23:40:36] DANM get id=7689647049284832522 [1620-1640s] ttwid=127
+23:40:37  [23:40:37] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:37  [23:40:37] DANM get id=7689647049284832522 [1640-1660s] ttwid=127
+23:40:37  [23:40:37] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:37  [23:40:37] DANM get id=7689647049284832522 [1660-1680s] ttwid=127
+23:40:38  [23:40:37] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:38  [23:40:37] DANM get id=7689647049284832522 [1680-1700s] ttwid=127
+23:40:38  [23:40:38] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:38  [23:40:38] DANM get id=7689647049284832522 [1700-1720s] ttwid=127
+23:40:38  [23:40:38] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:38  [23:40:38] DANM get id=7689647049284832522 [1720-1740s] ttwid=127
+23:40:39  [23:40:39] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:39  [23:40:39] DANM get id=7689647049284832522 [1740-1760s] ttwid=127
+23:40:39  [23:40:39] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:39  [23:40:39] DANM get id=7689647049284832522 [1760-1780s] ttwid=127
+23:40:40  [23:40:39] SIGNER sign path=/aweme/v1/web/danmaku/get_v2/ pf=default a_bogus len=180
+23:40:40  [23:40:39] DANM get id=7689647049284832522 [1780-1798s] ttwid=127
+23:40:40  [23:40:40] DANM all-segments done id=7689647049284832522 total=0 retry=0
+23:40:40  [23:40:40] DMLOAD done id=7689647049284832522 total=0

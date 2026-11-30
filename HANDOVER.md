@@ -1,4 +1,4 @@
-# DYTV 交接文档（v236 · 2026-11-29 更新）
+# DYTV 交接文档（v237 · 2026-11-30 更新）
 
 > **维护规则（v148 起）**：新内容只更新对应章节（§5 未解决/§6 踩坑/§8 方向/§7 字段表），不再按版本堆叠新章节；版本细节以 git log + 记忆文件为准。
 
@@ -151,6 +151,11 @@ KernelSU 临时 root + mitmproxy（CA bind-mount 进 Android16 apex+system cacer
   - **②合集进去不定位当前集**：`DYMixScreen` callback 恒 `focused=mixWorks.first?.id`。修=`onAppear` 记 `currentAwemeId=model.awemeId`（打开合集屏时正在播的视频 id=当前集），截获内容按 id 匹配聚焦 + ScrollViewReader `scrollTo(target,.center)` 居中，匹配不到退回第一集。
   - **①作品不全（v235 `uifid=no` 真根因——之前归因"seed 没下发"可能找错）**：`ensureUIFID` seed completion 里 `absorb` 的 jar 写是 `queue.async`，但 `done()`→`fireWorksGET`→`signedGET` 读 jar 紧跟着同步执行（URLSession 线程）——**写还没落罐就读了，uifid 恒空**。修=派回 `self.queue.async { done() }`（profile 串行队列 FIFO 保证 absorb 写先落罐再读）+ seed diag 日志（`http/setCookieLen/setCookie/jar全键`，看 tab/feed 到底下发没下发 UIFID_TEMP）。**若 seed diag setCookieLen=0 → tab/feed 对匿名 URLSession 不下发，届时换 cookie 收割来源（WebView 罐/方向 A WKHTTPCookieStore）。**
   - **验收点**：②③=进合集屏焦点落当前集并滚到中央 + 点选中集**立即播中集**；①=`PROFILE seed done uifid=yes` + `NATIVE post http=200 len=` 大数字 + `CAP works accumulated` 超 43 增长；无回归=正常刷 feed 翻页仍流畅（增量路径未动）+ 作者作品点播仍正确。
+  - **v236 真机结果（2026-11-29 深夜日志）**：③段错位修复**生效**（`MIXCAP focus anchor hit=true`，19 位 id 合集秒开）+ ①的 uifid 竞态修复**生效**（`seed diag http=200 setCookieLen=226 UIFID_TEMP... jar=[UIFID_TEMP]` → `uifid=yes`，403 彻底消失）。但暴露两个新实锤：**移动端部分 16 位 mix_id 被 series/aweme 拒**（`{"aweme_list":null,"fail_reason":"参数不合法"}`，19 位则 1.16MB 秒回）→ 用户报「合集还是很慢」；**post uifid 过关后仍 200 len=0** = 缺完整浏览器 cookie 上下文 → 用户报「作品还是不全」。
+  - **v237 修复**（修上面两实锤，**待真机验收**）：
+    - **①合集慢/拒载**：`fetchNativeMixPage` 首页检测 `aweme_list` 空 → 用手里 19 位视频 id 走**原生 aweme/detail**（u11:3992，新增 `DYProfileClient.fetchAwemeDetailNative`，platform=Win32）权威解析 `aweme_detail.mix_info.mix_id` 重打 series/aweme（`fetchMix` 记 `pendingMixAwemeId`，`nativeMixResolveTried` 防死循环；解析复用 v175 handleDetail 结论「s13 恒不填 MixInfo、f14/f6 无权威依据」）。
+    - **②作品不全**：方向A cookie 收割——首页 works 前**后台队列**调 `DYWebKitCookieHeader()`（v228 为 TikTok 建的现成收割，含 HttpOnly msToken/odin_tt/s_v_web_id，WebView 用 default store）灌进 `DYProfileClient` 罐（新增 `absorbWebKitHeader`），原生请求与页面同源；`fireWorksGET`/`fetchAwemeDetailNative` 的 msToken **参数**改用罐里真值（cookie+param 同源；随机假 token 与真 cookie 并存=自相矛盾指纹，v158 同款教训）。
+    - **验收点**：①=16 位 id 合集日志应见 `MIX series 拒 → aweme/detail 权威解析 → MIX 权威 mixId=xxx → 重打` + `NATIVE detail http=200 len=` 带数据 + 合集秒开；②=`PROFILE harvest ok n=` 多键 jar + `NATIVE post http=200 len=` 大数字 + `CAP works accumulated` 超 43 增长。**若收割后 post 仍 200 空 → 剩 TLS 指纹/参数序两疑点，届时对照页面泵真实请求逐头对齐或上 mssdk 真 msToken**。
 - **v236 交付**（commit b49d216，run 46277587319，CI **success**，ipa 27.7MB sha256=`1fe886c9d7c73a3977cf712a6d0fc0cb7415f7ca321e63be8bfa366764aa6035`，文件 `output/DYTV-tvos-unsigned-v236.ipa.zip`，**待真机验收**）：
   - **首次 CI run 46276986573 失败**：`DYQuickPanel.swift:911 "'weak' may only be applied to class..."` ——我在 `DYMixScreen`（**struct 值类型**）新加的 `scrollProxy.scrollTo` 用了 `[weak self]`，Swift 不允许对 struct 用 weak。修=去掉 `[weak self]` 直接捕获副本（`scrollProxy` 是 `@State`，捕获副本写它仍转发到 SwiftUI 存储，scrollTo 照常生效，无引用循环风险）。**踩坑备忘：DYMixScreen/DYProfileScreen/DYCommentScreen/DYQuickPanelView 全是 struct，闭包捕获副本不能 weak；只有 DYQuickPanelModel 等 class 能 weak。**
   - **本版网络插曲（下次绕开）**：Bash 调 `powershell.exe` 被安全策略拦（"Invoking PowerShell from Bash bypasses..."），流水线没法一键跑。手动用 git.exe+curl 跑通：push 经本地代理 `http_proxy=127.0.0.1:55295` 过 github（该代理状态时好时坏，502=代理不放行、Connection reset=直连被墙，绕过代理改 hosts IP 反而 reset，**正解=确认代理放行 github 后走代理 push**）。CI 编译失败用 `actions/jobs/{id}/logs` 拉日志定位。
